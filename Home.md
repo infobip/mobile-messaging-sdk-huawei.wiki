@@ -35,7 +35,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to retrieve a message in my Activity when user taps on a notification?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-retrieve-a-message-in-my-Activity-when-user-taps-on-a-notification%3F)
 * [How to open application webView on message tap?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap%3F)
 * [How can I use "deeplink" from custom payload to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page%3F)
-* [How to use custom notification sound?](How-to-use-custom-notification-sound%3F)
+* [How to use custom notification sound?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-use-custom-notification-sound%3F)
 * [How do I get Infobip's unique (push registration) ID?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID%3F)
 * [How can I achieve handling by Infobip's Huawei and my Huawei messaging service?](How-can-I-achieve-handling-by-Infobip's-Huawei-and-my-Huawei-messaging-service%3F)
 * [Why cannot I receive push messages?](Why-cannot-I-receive-push-messages%3F)
