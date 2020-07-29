@@ -1,0 +1,44 @@
+# Welcome to the Android Huawei Mobile Messaging wiki!
+
+Mobile Messaging SDK is designed and developed to easily enable push notification channel in your mobile application. In almost no time of implementation you get push notification in your application and access to the features of [Infobip IP Messaging Platform](https://portal.infobip.com).
+
+> ### Notice
+> Some links guide to Mobile Messaging Android SDK that's using Firebase by default, but those articles have common implementation with Huawei.
+
+## Getting started guides
+* [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-huawei#quick-start-guide)
+* [Configure Huawei application](https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/android-config-agc-0000001050170137)
+* [Example application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application)
+
+## Features and APIs
+* [Library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events)
+* [Server errors](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Server-errors)
+* [User profile](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-profile)
+  - [Users and installations](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations)
+  - [Events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events)
+* Messages and notifications management
+  - [Message seen status](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-seen-status)
+  - [Message store](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-Store)
+  - [Custom message payload](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Custom-message-payload)
+  - [Sending messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Sending-messages)
+  - [Notification settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings)
+  - [Rich notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Rich-notifications)
+  - [Interactive notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Interactive-notifications)
+  - [In-app notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications)
+* [Android Manifest components](Android-Manifest-components)
+* [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Privacy-settings)
+* [In-app chat](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In‐app-chat)
+
+## FAQ
+* [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-display-messages-when-app-is-running-in-the-foreground%3F)
+* [How to completely stop or start receiving push messages?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-completely-stop-or-start-receiving-push-messages)
+* [How to retrieve a message in my Activity when user taps on a notification?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-retrieve-a-message-in-my-Activity-when-user-taps-on-a-notification%3F)
+* [How to open application webView on message tap?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap%3F)
+* [How can I use "deeplink" from custom payload to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page%3F)
+* [How to use custom notification sound?](How-to-use-custom-notification-sound%3F)
+* [How do I get Infobip's unique (push registration) ID?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID%3F)
+* [How can I achieve handling by Infobip's Huawei and my Huawei messaging service?](How-can-I-achieve-handling-by-Infobip's-Huawei-and-my-Huawei-messaging-service%3F)
+* [Why cannot I receive push messages?](Why-cannot-I-receive-push-messages%3F)
+
+## Troubleshooting and possible errors
+* [Troubleshooting](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Troubleshooting)
