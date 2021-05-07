@@ -20,6 +20,7 @@ dependencies {
     }
     implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-huawei-chat-sdk:$mm_sdk_version@aar"
     implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-huawei-geo-sdk:$mm_sdk_version@aar"
+}
 ```
 And now should be changed to this:
 ```
