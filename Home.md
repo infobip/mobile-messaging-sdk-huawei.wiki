@@ -8,6 +8,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 ## Getting started guides
 * [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-huawei#quick-start-guide)
 * [Configure Huawei application](https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/android-config-agc-0000001050170137)
+* [Migration guide](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Migration-guide)
 * [Example application](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Example-application)
 
 ## Features and APIs
