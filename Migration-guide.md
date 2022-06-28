@@ -1,3 +1,4 @@
+* [## Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration to Maven Central Repository - 2.1.0 version](#migration-to-maven-central-repository---210-version)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
 
