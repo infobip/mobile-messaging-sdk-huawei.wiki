@@ -28,6 +28,7 @@ Clone SDK repository and open the project in Android Studio. Go to `infobip-mobi
 | `deeplink` | application which handles deeplinks in messages as described in: [How can I use "deeplink" from custom payload to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page%3F) |
 | `web` | application which receives push messages and opens web view on notification tap as described in: [How to open application webView on message tap?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap%3F) |
 | `chat` | application with simple chat view layout where you can send messages and receive messages from API |
+| `cryptorMigration` | application which demonstrates how to [migrate from old ECB cryptor](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/ECB-Cryptor-migration)|
 
 In order to run one of the flavours, select `{flavour}Debug` or `{flavour}Release` configuration for `infobip-mobile-messaging-huawei-demo` in Build Variants menu in Android Studio and run it as Android application on any Android device or [emulator](https://developer.android.com/training/basics/firstapp/running-app.html).
 
