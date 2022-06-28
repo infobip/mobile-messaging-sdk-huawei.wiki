@@ -1,6 +1,21 @@
 * [Migration to Maven Central Repository - 2.1.0 version](#migration-to-maven-central-repository---210-version)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
 
+## Migration from `2.x` to `3.x`
+
+Starting from `3.0.0-rc` version we've migrated library to [AndroidX](https://developer.android.com/jetpack/androidx/migrate), changed `com.huawei.agconnect:agcp` to `1.6.0.300` version which has some breaking changes. Location sdk `com.huawei.hms:location` wasn't updated, so `3.0.0-rc` version doesn't contain geo module, it'll be updated in next releases.
+
+### Changes in Android SDK versions:
+ * minSdkVersion was changed from 17 to 19
+ * compileSdkVersion was changed from 28 to 31
+ * targetSdkVersion was changed from 28 to 31
+
+### Security improvements
+
+* We have removed deprecated ECB cryptor from our SDK, so if you have installations of the application with MobileMessaging SDK version < [5.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/5.0.0), follow [this article](https://github.com/infobip/mobile-messaging-sdk-android/wiki/ECB-Cryptor-migration) for to migrate encrypted data using the new cryptor.
+
+* Private shared preferences are now used by default (instead of public ones) for all MM SDK's fields, no changes in code required.
+
 ## Migration to Maven Central Repository - 2.1.0 version
 
 Due to [jCenter deprecation](https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter/) we moved our library to [Maven Central Repository](https://mvnrepository.com/artifact/com.infobip).
