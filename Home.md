@@ -41,6 +41,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How can I achieve handling by Infobip's Huawei and my Huawei messaging service?](How-can-I-achieve-handling-by-Infobip's-Huawei-and-my-Huawei-messaging-service%3F)
 * [Why cannot I receive push messages?](Why-cannot-I-receive-push-messages%3F)
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
+* [How to migrate encrypted data, if I used 1.x SDK versions (ECB Cryptor Migration)](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/ECB-Cryptor-migration)
 
 ## Troubleshooting and possible errors
 * [Troubleshooting](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Troubleshooting)
