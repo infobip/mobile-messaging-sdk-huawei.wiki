@@ -1,4 +1,4 @@
-Starting from 3.0.0-rc1 SDK version we've removed deprecated `ECBCryptorImpl` from SDK. If you have installations of the application with MobileMessaging SDK version < [5.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/5.0.0), use `withCryptorMigration` builder method with providing old cryptor, so MobileMessaging SDK will migrate encrypted data using the new cryptor.
+Starting from 3.0.0-rc1 SDK version we've removed deprecated `ECBCryptorImpl` from SDK. If you have installations of the application with MobileMessaging SDK version < [2.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/2.0.0), use `withCryptorMigration` builder method with providing old cryptor, so MobileMessaging SDK will migrate encrypted data using the new cryptor.
 
 Check [Cryptor migration example](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-demo/src/cryptorMigration)
 
