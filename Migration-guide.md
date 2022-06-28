@@ -13,7 +13,7 @@ Starting from `3.0.0-rc` version we've migrated library to [AndroidX](https://de
 
 ### Security improvements
 
-* We have removed deprecated ECB cryptor from our SDK, so if you have installations of the application with MobileMessaging SDK version < [5.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/5.0.0), follow [this article](https://github.com/infobip/mobile-messaging-sdk-android/wiki/ECB-Cryptor-migration) for to migrate encrypted data using the new cryptor.
+* We have removed deprecated ECB cryptor from our SDK, so if you have installations of the application with MobileMessaging SDK version < [5.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/5.0.0), follow [this article](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/ECB-Cryptor-migration) for to migrate encrypted data using the new cryptor.
 
 * Private shared preferences are now used by default (instead of public ones) for all MM SDK's fields, no changes in code required.
 
