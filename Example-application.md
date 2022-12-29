@@ -1,5 +1,7 @@
 # How to run example application
 
+[Example application source](https://github.com/infobip/mobile-messaging-sdk-huawei/tree/master/infobip-mobile-messaging-huawei-demo)
+
 ## Prepare application configuration in portal
 As the first step, you will need to have an Application with Push enabled set up in Infobip Portal for your account. If you already have it, then you can skip this section, otherwise:
 1. Prepare your [Huawei Messaging credentials](https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/android-config-agc-0000001050170137) to get HMS App ID (Sender ID) and API Key.
