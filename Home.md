@@ -26,6 +26,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [Rich notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Rich-notifications)
   - [Interactive notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Interactive-notifications)
   - [In-app notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications)
+* [Inbox](Inbox)
+  - [Inbox authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Inbox-authorization)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Privacy-settings)
 * [In-app chat](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In‐app-chat)
