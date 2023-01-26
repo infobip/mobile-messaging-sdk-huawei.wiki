@@ -9,7 +9,7 @@ In order to add Inbox module into your application, declare an additional depend
 ```java
 dependencies {
     ...
-    implementation 'com.infobip:infobip-mobile-messaging-huawei-inbox-sdk:6.+@aar'
+    implementation 'com.infobip:infobip-mobile-messaging-huawei-inbox-sdk:3.0.0-rc10@aar'
 }
 ```
 Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-huawei/releases).
