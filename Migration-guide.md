@@ -4,12 +4,22 @@
 
 ## Migration from `2.x` to `3.x`
 
-Starting from `3.0.0-rc` version we've migrated library to [AndroidX](https://developer.android.com/jetpack/androidx/migrate), changed `com.huawei.agconnect:agcp` to `1.6.0.300` version which has some breaking changes. Location sdk `com.huawei.hms:location` wasn't updated, so `3.0.0-rc` version doesn't contain geo module, it'll be updated in next releases.
+Starting from `3.0.0-rc` version we've migrated library to [AndroidX](https://developer.android.com/jetpack/androidx/migrate), changed `com.huawei.agconnect:agcp` to `1.6.0.300` version which has some breaking changes. For release version `3.0.0` we've added back geofencing module and updated `com.huawei.hms:location` to `6.8.0.300` version, please check [Geofencing docs](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Geofencing-API) to see the required permissions and options for requesting them properly.
 
 ### Changes in Android SDK versions:
- * minSdkVersion was changed from 17 to 19
- * compileSdkVersion was changed from 28 to 31
- * targetSdkVersion was changed from 28 to 31
+* minSdkVersion was changed from 17 to 19
+* compileSdkVersion was changed from 28 to 33
+* targetSdkVersion was changed from 28 to 33
+
+### Changes for Geofencing feature:
+In this version location permissions are provided, so merged manifest should have this permission automatically added:
+```xml
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+```
+
+For more information about Geofencing usage, please check [Geofencing docs](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Geofencing-API)
 
 ### Security improvements
 

@@ -74,3 +74,109 @@ All required components are included into library manifest and manifest merger s
     </application>
 </manifest>
 ```
+
+# Geo
+```xml
+<manifest >
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <application>
+
+        <!--Service that's triggered by GeofenceTransitionsReceiver when geofence area is entered-->
+        <service
+            android:name="org.infobip.mobile.messaging.geo.transition.GeofenceTransitionsIntentService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="false" />
+
+        <!--Receiver that triggers when geofence area is entered-->
+        <receiver
+            android:name="org.infobip.mobile.messaging.geo.transition.GeofenceTransitionsReceiver"
+            android:enabled="false">
+        </receiver>
+
+        <receiver
+            android:name="org.infobip.mobile.messaging.geo.BootReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+
+        <!--Service that's triggered by GeofencingConsistencyReceiver when consistency of geo monitoring needs to be maintained-->
+        <service
+            android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyIntentService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="false" />
+        <receiver
+            android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_DATA_CLEARED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+        <!--Receiver used for versions below Android O-->
+        <receiver
+            android:name="org.infobip.mobile.messaging.geo.GeoEnabledConsistencyReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.location.PROVIDERS_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <meta-data
+            android:name="org.infobip.mobile.messaging.geo.MobileGeoImpl"
+            android:value="org.infobip.mobile.messaging.MessageHandlerModule" />
+
+    </application>
+
+</manifest>
+```
+
+# In-app chat
+```xml
+<manifest>
+    <queries>
+        <!-- Camera -->
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <application>
+        <activity
+            android:name=".view.InAppChatAttachmentPreviewActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/IB_AppTheme" />
+        <activity
+            android:name=".view.InAppChatActivity"
+            android:noHistory="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/IB_AppTheme" />
+
+        <meta-data
+            android:name="org.infobip.mobile.messaging.chat.InAppChatImpl"
+            android:value="org.infobip.mobile.messaging.MessageHandlerModule" />
+
+    </application>
+</manifest>
+```
