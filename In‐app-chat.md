@@ -3,8 +3,9 @@
 - [Intro](#intro)
 - [Display In-app chat screen](#display-in-app-chat-screen)
 - [Customize In-app chat](#customize-in-app-chat)
+  - [Dark mode](#dark-mode)
 - [Handle notification taps](#handle-notification-taps)
-- [Library events](#library-events)
+- [In-app chat events](#in-app-chat-events)
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
 - [Supported attachment types](#supported-attachment-types)
@@ -110,6 +111,7 @@ Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` su
 <style name="InAppChat.Demo.Toolbar" parent="Demo">
     <item name="ibChatToolbarBackgroundColor">@android:color/black</item>
     <item name="ibChatStatusBarBackgroundColor">@android:color/black</item>
+    <item name="ibChatStatusBarIconsColorMode">light</item> <!-- Values light or dark, supported only for API >= 23 -->
     <item name="ibChatNavigationIcon">@drawable/ic_chat_arrow_back</item>
     <item name="ibChatNavigationIconTint">@android:color/white</item>
     <item name="ibChatTitleTextAppearance">@style/TextAppearance.MaterialComponents.Headline6</item>
@@ -153,6 +155,7 @@ Theme attribute `ibChatInputStyle` supports following chat input style attribute
 ```xml
 <style name="InAppChat.Demo.Input" parent="Demo">
     <item name="ibChatInputTextAppearance">@style/TextAppearance.MaterialComponents.Body1</item>
+    <item name="ibChatInputTextColor">@android:color/black</item>
     <item name="ibChatInputBackgroundColor">@android:color/white</item>
     <item name="ibChatInputHintText">Your custom hint</item>
     <item name="ibChatInputHintTextColor">@android:color/darker_gray</item>
@@ -162,11 +165,12 @@ Theme attribute `ibChatInputStyle` supports following chat input style attribute
     <item name="ibChatInputSendIconTint">@android:color/black</item>
     <item name="ibChatInputSeparatorLineColor">@android:color/darker_gray</item>
     <item name="ibChatInputSeparatorLineVisible">true</item>
+    <item name="ibChatInputCursorColor">@android:color/black</item>
 </style>
 ```
 
 > ### Notice:
-> `ibChatInputAttachmentIconTint` and `ibChatInputSendIconTint` support [color state list](https://developer.android.com/guide/topics/resources/color-list-resource) resource type.
+> `ibChatInputTextColor` value has precedent over `ibChatInputTextAppearance`'s `textColor` attribute value. `ibChatInputAttachmentIconTint` and `ibChatInputSendIconTint` support [color state list](https://developer.android.com/guide/topics/resources/color-list-resource) resource type.
 
 ### TextAppearance attributes
 
@@ -286,6 +290,93 @@ You can define your own custom theme for the chat view in `styles.xml` and chang
 </p>
 </details>
 
+### Dark Mode
+
+Starting from [4.1.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/4.1.0) version, we introduced option to show InAppChat with dark colors. Dark mode feature 
+automatically switch from light colors to dark colors without option to specify color explicitly. InAppChat dark mode feature uses android [Force Dark](https://developer.android.com/develop/ui/views/theming/darktheme#force-dark).
+
+> ### Notice:
+> Dark mode feature is supported for Android 10 (API 29) and above.
+
+Dark mode feature is disabled by default. To enable dark mode you need to follow steps:
+
+1. Enable dark mode and select dark mode option. There are 3 options available:
+* `DARK_MODE_YES` - force dark colors
+* `DARK_MODE_NO` - force light colors
+* `DARK_MODE_FOLLOW_SYSTEM` - use same colors as system-wide mode has
+
+```kotlin
+InAppChat.getInstance(context).setDarkMode(InAppChatDarkMode.DARK_MODE_YES)
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChat.getInstance(context)..setDarkMode(InAppChatDarkMode.DARK_MODE_YES);
+```
+
+</p>
+</details>
+
+2. If you already use [InAppChat customization](#customize-in-app-chat) feature, you must add two mandatory theme attributes into `IB_AppTheme.Chat`:
+
+```xml
+<resources>
+    <style name="IB_AppTheme.Chat">
+      ...
+      <item name="isLightTheme">true</item>
+      <item name="android:forceDarkAllowed">true</item>
+    </style>
+</resources>
+```
+
+3. If you display InAppChat as [Fragment](#display-in-app-chat-as-fragment) or [View](#display-in-app-chat-as-view), your activity's theme must similarly include mandatory attributes from 
+   step 2. As we do not have control over your activity, you must toggle activity's night mode using [setLocalNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setLocalNightMode(int)) for single activity or [setDefaultNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setDefaultNightMode(int)) for app wide setup. We also prepared utils function for single activity night mode toggle with mappings to our 
+   `InAppChatDarkMode` model.
+
+```kotlin
+class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarProvider {
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    //App wide night mode toggle
+    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+    //Single activity night mode toggle
+    delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_YES
+    //Single activity night mode toggle using InAppChat model
+    DarkModeUtils.setActivityDarkMode(this, InAppChatDarkMode.DARK_MODE_YES)
+  }
+
+}
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+public class MainActivity extends AppCompatActivity implements InAppChatFragment.InAppChatActionBarProvider {
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        //App wide night mode toggle
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        //Single activity night mode toggle
+        getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        //Single activity night mode toggle using InAppChat model
+        DarkModeUtils.setActivityDarkMode(this, InAppChatDarkMode.DARK_MODE_YES);
+    }
+    
+}
+```
+
+</p>
+</details>
+
+> ### Note:
+> Dark mode feature is currently offered only on mobile.
+
 ## Handle notification taps
 
 Mobile Messaging SDK triggers [`NOTIFICATION_TAPPED`](#events) event when user taps on chat message notification. 
@@ -356,44 +447,101 @@ Message message = Message.createFrom(intent);
 </p>
 </details>
 
-## Library events
+## In-app chat events
 
-In-app chat library supports following set of [library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) related to messages as core SDK which you can receive with intents in broadcast receivers:
+
+In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) plus following chat specific events which you can 
+receive with intents in broadcast receivers:
 
 | Event | Parameters | Description |
 | --- | --- | --- |
-| `MESSAGE_RECEIVED` | `Message.createFrom(intent)` | Triggered when the message is received by the SDK |
-| `NOTIFICATION_TAPPED` | `Message.createFrom(intent)` | Triggered when notification for particular message is tapped by user |
+| [`CHAT_CONFIGURATION_SYNCED`](#chat_configuration_synced) | | Triggered when chat configuration is synchronized. |
+| [`UNREAD_MESSAGES_COUNTER_UPDATED`](#unread_messages_counter_updated) | Unread messages count | Triggered when number of unread messages is changed. |
+| [`CHAT_VIEW_CHANGED`](#chat_view_changed) | InAppChat view name | Triggered when when view in InAppChat is changed. |
 
 You will need to register receiver for each event of interest. In your receiver you will be able to process parameters according to the table above, for example:
 
 ```kotlin
-private val messageReceiver = object: BroadcastReceiver() {
+private val eventReceiver = object: BroadcastReceiver() {
     override fun onReceive(context:Context, intent: Intent) {
-        val message = Message.createFrom(intent)
-        // process message
+        // process event occurrence
     }
 }
-LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, IntentFilter(Event.MESSAGE_RECEIVED.key))
+LocalBroadcastManager.getInstance(context).registerReceiver(eventReceiver, IntentFilter(InAppChatEvent.CHAT_CONFIGURATION_SYNCED.key))
 ```
 <details><summary>expand to see Java code</summary>
 <p>
 
 ```java
-private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
+private final BroadcastReceiver eventReceiver = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
-        Message message = Message.createFrom(intent);
-        
-        // process message
+        // process event occurrence
     }
 };
 
-LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
+LocalBroadcastManager.getInstance(context).registerReceiver(eventReceiver, new IntentFilter(InAppChatEvent.CHAT_CONFIGURATION_SYNCED.getKey()));
 ```
 
 </p>
 </details>
+
+### Examples
+
+#### CHAT_CONFIGURATION_SYNCED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.chat.CHAT_CONFIGURATION_SYNCED`.
+
+### UNREAD_MESSAGES_COUNTER_UPDATED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.chat.UNREAD_MESSAGES_COUNTER_UPDATED`. Receiving event data in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context, intent: Intent) {
+    val unreadMessagesCount = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    int unreadMessagesCount = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT);
+}
+```
+
+</p>
+</details>
+
+### CHAT_VIEW_CHANGED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.chat.CHAT_VIEW_CHANGED`. Receiving event data in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context, intent: Intent) {
+    val view = intent.getStringExtra(BroadcastParameter.EXTRA_CHAT_VIEW)
+    val inAppChatWidgetView = InAppChatWidgetView.valueOf(view)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    String view = intent.getStringExtra(BroadcastParameter.EXTRA_CHAT_VIEW);
+    InAppChatWidgetView inAppChatWidgetView = InAppChatWidgetView.valueOf(view);
+}
+```
+
+</p>
+</details>
+
+Supported InAppChat `view` values:
+```js
+LOADING, THREAD_LIST, LOADING_THREAD, THREAD, CLOSED_THREAD, SINGLE_MODE_THREAD
+```
 
 # Sending attachments
 
