@@ -87,9 +87,8 @@ Sources by priority:
 
 ### Theme
 
-To customize In-app chat you have to define your own custom theme in application's `styles.xml` with name `IB_AppTheme.Chat`. In-app chat offers 4 theme attributes, each to customize separate 
-part/view of In-app chat screen.
-
+To customize the In-app chat you have to define your own custom theme. There are two ways to do that:
+1. In application's `styles.xml` with name `IB_AppTheme.Chat`. The In-app chat offers 4 theme attributes, each to customize separate part/view of the In-app chat screen.
 ```xml
 <resources>
   <style name="IB_AppTheme.Chat">
@@ -101,6 +100,33 @@ part/view of In-app chat screen.
   <style name="Demo"/>
 </resources>
 ```
+2. In code, you can pass `InAppChatTheme` to `InAppChat.setTheme()`, which provides same customization as the xml approach.
+```kotlin
+InAppChat.getInstance(context).setTheme(
+    InAppChatTheme(
+        InAppChatToolbarStyle(), //chat toolbar
+        InAppChatToolbarStyle(), //attachment toolbar
+        InAppChatStyle(),
+        InAppChatInputViewStyle()
+    )
+)
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChat.getInstance(context).setTheme(
+    new InAppChatTheme(
+        new InAppChatToolbarStyle(), //chat toolbar
+        new InAppChatToolbarStyle(), //attachment toolbar
+        new InAppChatStyle(),
+        new InAppChatInputViewStyle()
+    )
+);
+```
+
+</p>
+</details>
 
 ### Toolbar style
 
@@ -159,8 +185,12 @@ Theme attribute `ibChatInputStyle` supports following chat input style attribute
     <item name="ibChatInputBackgroundColor">@android:color/white</item>
     <item name="ibChatInputHintText">Your custom hint</item>
     <item name="ibChatInputHintTextColor">@android:color/darker_gray</item>
+    <item name="ibChatInputAttachmentBackgroundColor">@android:color/white</item>
+    <item name="ibChatInputAttachmentBackgroundDrawable">@null</item>
     <item name="ibChatInputAttachmentIcon">@null</item>
     <item name="ibChatInputAttachmentIconTint">@android:color/black</item>
+    <item name="ibChatInputSendBackgroundColor">@android:color/white</item>
+    <item name="ibChatInputSendBackgroundDrawable">@null</item>
     <item name="ibChatInputSendIcon">@null</item>
     <item name="ibChatInputSendIconTint">@android:color/black</item>
     <item name="ibChatInputSeparatorLineColor">@android:color/darker_gray</item>
