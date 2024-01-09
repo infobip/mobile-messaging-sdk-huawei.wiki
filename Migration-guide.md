@@ -1,7 +1,35 @@
+* [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
+* [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration to Maven Central Repository - 2.1.0 version](#migration-to-maven-central-repository---210-version)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from `5.x` to `6.x`
+
+Added support for the [Full-Featured In-App notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications#full-featured-in-app-notifications). This feature is disabled by default, check [Enabling Full-featured In-Apps](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications#enabling-full-featured-in-apps).
+> **Notice:**  If you enabled the Full-features In-App feature, JavaScript will be enabled for the webView.
+
+### Changes to the in-app notifications
+
+- Original `InAppView` was renamed to `InAppNativeView`.
+```java
+//old
+void buttonPressedFor(@NonNull InAppView inAppView, @NonNull Message message, NotificationCategory category, @NonNull NotificationAction action);
+
+//new
+void buttonPressedFor(@NonNull InAppNativeView inAppView, @NonNull Message message, NotificationCategory category, @NonNull NotificationAction action);
+```
+
+## Migration from `4.x` to `5.x`
+
+### Changes for the in-app chat
+
+Version [5.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/5.0.0) onwards introduces following changes:
+
+- added public function `InAppChatView.EventsListener.onChatReconnected()` to detect when chat is reconnected
+- removed public variable `InAppChatView.isChatLoaded`.
+
 
 ## Migration from `3.x` to `4.x`
 
