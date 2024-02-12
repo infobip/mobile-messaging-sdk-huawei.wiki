@@ -140,6 +140,8 @@ Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` su
     <item name="ibChatStatusBarIconsColorMode">light</item> <!-- Values light or dark, supported only for API >= 23 -->
     <item name="ibChatNavigationIcon">@drawable/ic_chat_arrow_back</item>
     <item name="ibChatNavigationIconTint">@android:color/white</item>
+    <item name="ibChatSaveAttachmentMenuItemIcon">@drawable/ic_chat_save</item> <!-- ibChatAttachmentToolbarStyle only -->
+    <item name="ibChatMenuItemsIconTint">@android:color/white</item>
     <item name="ibChatTitleTextAppearance">@style/TextAppearance.MaterialComponents.Headline6</item>
     <item name="ibChatTitleTextColor">@android:color/white</item>
     <item name="ibChatTitleText">@null</item>
@@ -1134,7 +1136,9 @@ InAppChat.getInstance(context).setLanguage("es-ES");
 It is possible to send contextual data / metadata to Infobip’s Conversations via In-App Chat SDK. The data can be send any time, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). The data sent will be automatically linked to the conversationId and accountId internally.
 There are two parameters:
 1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
-2. And optionally, a multithread strategy that can be left empty, and will use ACTIVE as default. Possible values are: metadata sent to "ACTIVE" conversation for the widget, or "ALL" non closed conversations for the widget.
+2. An optional parameter, a multithread strategy that can be omitted and will use `false` as a default value. Possible values are:
+    - `true` = metadata sent to "ALL" non-closed conversations for a widget
+    - `false` = metadata sent to "ACTIVE" only conversation for a widget
 
 Usage:
 ```java
@@ -1144,6 +1148,10 @@ chat.sendContextualData("{name: 'Robert'}");
 // or with multithread flag
 chat.sendContextualData("{name: 'Robert'}", true);
 ```
+
+> ### Note:
+> If you use [InAppChat as View](#display-an-in-app-chat-as-view) you must use `InAppChatView` function `public void sendContextualMetaData(@NotNull String data, @NotNull Boolean 
+> allMultiThreadStrategy);` to send contextual data.
 
 # Multiple chat threads
 
