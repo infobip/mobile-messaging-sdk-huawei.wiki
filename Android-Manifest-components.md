@@ -149,7 +149,8 @@ All required components are included into library manifest and manifest merger s
 
 # In-app chat
 ```xml
-<manifest>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="org.infobip.mobile.messaging.chat">
     <queries>
         <!-- Camera -->
         <intent>
@@ -157,21 +158,26 @@ All required components are included into library manifest and manifest merger s
         </intent>
     </queries>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+                     android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
 
-    <application>
+    <application
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:enableOnBackInvokedCallback="true">
         <activity
             android:name=".view.InAppChatAttachmentPreviewActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/IB_AppTheme" />
+            android:theme="@style/IB_ChatDefaultTheme" />
         <activity
             android:name=".view.InAppChatActivity"
             android:noHistory="false"
             android:screenOrientation="portrait"
-            android:theme="@style/IB_AppTheme" />
+            android:theme="@style/IB_ChatDefaultTheme" />
 
         <meta-data
             android:name="org.infobip.mobile.messaging.chat.InAppChatImpl"

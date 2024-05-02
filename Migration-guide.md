@@ -1,9 +1,24 @@
+* [Migration from `6.2.x` to `6.3.x`](#migration-from-62x-to-63x)
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration to Maven Central Repository - 2.1.0 version](#migration-to-maven-central-repository---210-version)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from '6.2.x' to '6.3.x'
+
+### Changes for the in-app chat
+
+Version [6.3.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/6.3.0) onwards introduces following changes:
+
+- added public function `InAppChatView.EventsListener.onChatWidgetThemeChanged(widgetThemeName)` to detect when Livechat widget theme is changed
+- added public variable `WidgetInfo.themeNames`
+- added public variable `WidgetInfo.multiChannelConversationEnabled`
+- renamed public variable `WidgetInfo.callsAvailable` to `WidgetInfo.callsEnabled`
+- removed public variable `WidgetInfo.language`
+- removed public variable `InAppChatStyle.isIbDefaultTheme`
+- removed public variable `InAppChatToolbarStyle.isIbDefaultTheme`
 
 ## Migration from `5.x` to `6.x`
 

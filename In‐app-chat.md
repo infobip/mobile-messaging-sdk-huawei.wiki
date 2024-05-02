@@ -1,9 +1,14 @@
 **Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).**
 
 - [Intro](#intro)
+- [Requirements](#requirements)
+- [Permissions](#permissions)
+- [Quick-start guide](#quick-start-guide)
 - [Display In-app chat screen](#display-in-app-chat-screen)
-- [Customize In-app chat](#customize-in-app-chat)
-  - [Dark mode](#dark-mode)
+- [Customize In-app chat](#customize-an-in-app-chat)
+  - [Android theme](#android-theme)
+  - [Livechat widget theme](#livechat-widget-theme)
+  - [Dark Mode - (Deprecated)](#dark-mode---deprecated)
 - [Handle notification taps](#handle-notification-taps)
 - [In-app chat events](#in-app-chat-events)
 - [Sending attachments](#sending-attachments)
@@ -18,16 +23,51 @@
 - [Multiple chat threads](#multiple-chat-threads)
 - [Authenticated chat](#authenticated-chat)
 - [Example application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application-guide)
+- [Troubleshooting](#troubleshooting)
 
 # Intro
 
-In-app chat SDK is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-huawei) and that's why Mobile Messaging should be included into your application and properly configured. If you haven't used Mobile Messaging SDK in you application yet, then please follow [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide) to enable it. 
+# Intro
 
-Once Mobile Messaging SDK is up and running, enabling In-app chat SDK is easy. Add dependencies to your app's `build.gradle` file:
+In-app chat is a mobile component for connecting and interacting with the [Infobip's LiveChat](https://www.infobip.com/docs/live-chat) product. In-app chat is built on top of the [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-huawei) and that's why Mobile Messaging should be included in your application and properly configured.
+
+# Requirements
+
+- Android Studio
+- Supported API Levels: 21 (Android 5.0 - Lollipop) - 33 (Android 13.0 - Tiramisu)
+- HMS Core (APK) 4.0.0.300 or later
+- [AppGallery](https://huaweimobileservices.com/appgallery/)
+- [AndroidX](https://developer.android.com/jetpack/androidx/migrate)
+- In-app chat SDK source and target compatibility set to Java 8
+- <a href="https://www.infobip.com/signup" target="_blank">Infobip account</a>
+
+# Permissions
+
+The In-app chat SDK declares the following as [`dangerous`](https://developer.android.com/guide/topics/permissions/overview#runtime) permissions:
+- [`WRITE_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#WRITE_EXTERNAL_STORAGE)
+- [`READ_MEDIA_IMAGES`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_IMAGES)
+- [`READ_MEDIA_VIDEO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_VIDEO)
+- [`READ_MEDIA_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_AUDIO)
+- [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA)
+
+Runtime check and request for all dangerous permissions is handled by library UI components. There is also one more `normal` permission [`ACCESS_NETWORK_STATE`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_NETWORK_STATE) declared in library.
+
+# Quick-start guide
+
+In-app chat requires from you a careful setup, both in your mobile app and in your [Infobip account](https://portal.infobip.com/login). The following steps must be prepared in order to ensure the chat communication:
+
+1. Include and set up the [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-huawei) in your application. If you haven't already, follow its [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-huawei#quick-start-guide) carefully. Only by being able to receive a [`pushRegistrationId`](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID%3F) in your device, you'll be able to successfully connect to the In-app chat, which we explain in the next steps.
+
+
+2. Create a [LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget) and [link](https://www.infobip.com/docs/live-chat/getting-started#installation-mobile-in-app-chat) the [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) you've created in step 1 to the widget configuration.
+
+
+3. Add dependencies to your app's `build.gradle` file:
+
 ```
 dependencies {
     ...
-    implementation "com.infobip:infobip-mobile-messaging-huawei-chat-sdk:4.+@aar"
+    implementation "com.infobip:infobip-mobile-messaging-huawei-chat-sdk:6.+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
     //since version 4.0 you need to add following depencies (if you do not have them already)
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:+'
@@ -71,21 +111,25 @@ InAppChat.getInstance(context).inAppChatScreen().show();
 
 It will immediately open chat view activity on top of current activity.
 
-## Customize In-app chat
+# Customize an In-app chat
 
-Starting from [4.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/4.0.0) version, we introduced new approach to customize In-app chat, where we added many new attributes 
-to be customized. Simultaneously we have deprecated old customization approach, while there is still fallback to the old customization attributes when the new ones are not present.
+In-app chat consists of native Android views and Livechat widget presented in `WebView`. Navigation toolbar and chat input are done using native Android views. Livechat widget shows messages list. You can customize native Android views and Livechat widget separately. To customize native parts of In-app chat you must provide [Android theme](#android-theme). Read more about Livechat widget customization options in [Livechat widget theme](#livechat-widget-theme) section. Using combination of both, Android theme and Livechat widget theme, you can fully customize In-app chat.
 
-Final value for every customizable attribute is resolved from multiple sources by source priority. Source with the highest priority defines final attribute value. If source does not define 
-attribute value, there is fallback to the source with lower priority.
+> ### Note:
+> For higher integration flexibility over In-app chat, you can display [In-app chat as view](#display-in-app-chat-as-view) and avoid all not necessary native Android views and use only Livechat widget.
+
+## Android theme
+
+Version [4.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/4.0.0) onwards introduces a new approach to customize the In-app chat with new attributes. Simultaneously, we have deprecated old customization approach while there is still fallback to the old customization attributes if the new ones are not present.
+
+Final value for every customizable attribute is resolved from multiple source-by-source priority. The source with the highest priority defines a final attribute value. If source does not define an attribute value, there is fallback to the source with lower priority.
 
 Sources by priority:
-1. New approach android theme attribute
-2. Old approach android theme attribute
-3. [LiveChat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings) 
-4. [In-app chat default theme](https://github.com/infobip/mobile-messaging-sdk-huawei/blob/master/infobip-mobile-messaging-huawei-chat-sdk/src/main/res/values/styles.xml)
-
-### Theme
+1. `InAppChatTheme` provided in runtime
+2. New-approach `IB_AppTheme.Chat` android theme attribute defined in xml, with items `ibChatToolbarStyle`, `ibChatAttachmentToolbarStyle`, `ibChatInputStyle` and `ibChatStyle`
+3. Old-approach `IB_AppTheme.Chat` android theme attribute defined in xml, with items `colorPrimary`, `colorPrimaryDark`, `colorControlNormal` and `titleTextColor`
+4. [LiveChat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings)
+5. [In-app chat default theme](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-huawei-chat-sdk/src/main/res/values/styles.xml)
 
 To customize the In-app chat you have to define your own custom theme. There are two ways to do that:
 1. In application's `styles.xml` with name `IB_AppTheme.Chat`. The In-app chat offers 4 theme attributes, each to customize separate part/view of the In-app chat screen.
@@ -322,92 +366,33 @@ You can define your own custom theme for the chat view in `styles.xml` and chang
 </p>
 </details>
 
-### Dark Mode
+## Livechat widget theme
 
-Starting from [4.1.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/4.1.0) version, we introduced option to show InAppChat with dark colors. Dark mode feature 
-automatically switch from light colors to dark colors without option to specify color explicitly. InAppChat dark mode feature uses android [Force Dark](https://developer.android.com/develop/ui/views/theming/darktheme#force-dark).
+Version [6.3.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/6.3.0) onwards introduces a new option to set Livechat widget theme. Livechat widget themes are defined on the [Live chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes, read [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to get information about all possible widget customization options.
 
-> ### Notice:
-> Dark mode feature is supported for Android 10 (API 29) and above.
-
-Dark mode feature is disabled by default. To enable dark mode you need to follow steps:
-
-1. Enable dark mode and select dark mode option. There are 3 options available:
-* `DARK_MODE_YES` - force dark colors
-* `DARK_MODE_NO` - force light colors
-* `DARK_MODE_FOLLOW_SYSTEM` - use same colors as system-wide mode has
+To set Livechat theme in In-app chat you must:
+1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advance Customisation_, in Infobip Portal.
+2. Once you know the names of your themes, you can use following function in runtime, and the customisation will automatically be applied:
 
 ```kotlin
-InAppChat.getInstance(context).setDarkMode(InAppChatDarkMode.DARK_MODE_YES)
+InAppChat.getInstance(context).setWidgetTheme("myThemeName")
 ```
 
 <details><summary>expand to see Java code</summary>
 <p>
 
 ```java
-InAppChat.getInstance(context)..setDarkMode(InAppChatDarkMode.DARK_MODE_YES);
+InAppChat.getInstance(context).setWidgetTheme("myThemeName");
 ```
 
 </p>
 </details>
 
-2. If you already use [InAppChat customization](#customize-in-app-chat) feature, you must add two mandatory theme attributes into `IB_AppTheme.Chat`:
+## Dark Mode - (Deprecated)
 
-```xml
-<resources>
-    <style name="IB_AppTheme.Chat">
-      ...
-      <item name="isLightTheme">true</item>
-      <item name="android:forceDarkAllowed">true</item>
-    </style>
-</resources>
-```
-
-3. If you display InAppChat as [Fragment](#display-in-app-chat-as-fragment) or [View](#display-in-app-chat-as-view), your activity's theme must similarly include mandatory attributes from 
-   step 2. As we do not have control over your activity, you must toggle activity's night mode using [setLocalNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setLocalNightMode(int)) for single activity or [setDefaultNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setDefaultNightMode(int)) for app wide setup. We also prepared utils function for single activity night mode toggle with mappings to our 
-   `InAppChatDarkMode` model.
-
-```kotlin
-class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarProvider {
-
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    //App wide night mode toggle
-    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-    //Single activity night mode toggle
-    delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_YES
-    //Single activity night mode toggle using InAppChat model
-    DarkModeUtils.setActivityDarkMode(this, InAppChatDarkMode.DARK_MODE_YES)
-  }
-
-}
-```
-
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-public class MainActivity extends AppCompatActivity implements InAppChatFragment.InAppChatActionBarProvider {
-
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        //App wide night mode toggle
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        //Single activity night mode toggle
-        getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        //Single activity night mode toggle using InAppChat model
-        DarkModeUtils.setActivityDarkMode(this, InAppChatDarkMode.DARK_MODE_YES);
-    }
-    
-}
-```
-
-</p>
-</details>
-
-> ### Note:
-> Dark mode feature is currently offered only on mobile.
+The correct way to deal with dark and light mode is to set [Android theme](#android-theme) together with [Livechat widget theme](#livechat-widget-theme) in run-time, as explained in previous section.
+This means, you are responsible for checking the current system mode, and apply the desired themes. The old way of dealing with dark mode is now deprecated, and its use is not recommended at all.
+It will be removed in a future release.
 
 ## Handle notification taps
 
@@ -804,6 +789,10 @@ class MainActivity: AppCompatActivity() {
         //Useful livechat widget information
       }
 
+      override fun onChatWidgetThemeChanged(widgetThemeName: String) {
+          //Applied widget theme name
+      }
+
     }
 
     //3. Set InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
@@ -900,6 +889,12 @@ public class MainActivity extends AppCompatActivity {
         public void onChatWidgetInfoUpdated(@NonNull WidgetInfo widgetInfo) {
           //Useful livechat widget information
         }
+
+        @Override
+        public void onChatWidgetThemeChanged(@NonNull String widgetThemeName) {
+            //Applied widget theme name
+        }
+        
       });
 
       //3. Set InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
@@ -932,15 +927,10 @@ public class MainActivity extends AppCompatActivity {
 
 ### InAppChatView public functions
 
-`InAppChatView` provides you options to set language, create message with attachment, send message draft, send contextual data and execute internal chat navigation in case you use multiple chat threads.
+`InAppChatView` provides you options to set language, create message with attachment, send message draft, send contextual data, execute internal chat navigation in case you use multiple chat threads and much more.
 
 ```kotlin
 class InAppChatView {
-
-    /**
-     * Returns true if chat is loaded, otherwise returns false.
-     */
-    val isChatLoaded: Boolean
 
     /**
      * Returns true if chat is synchronized and multithread feature is enabled, otherwise returns false
@@ -1009,7 +999,7 @@ class InAppChatView {
      * @param data                   contextual data in the form of JSON string
      * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
      */
-    fun sendContextualMetaData(data: String, allMultiThreadStrategy: Boolean)
+    fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
 
     /**
      * Navigates Livechat widget from thread detail back to thread's list destination in multithread widget. It does nothing if widget is not multithread.
@@ -1028,8 +1018,18 @@ class InAppChatView {
      * @param attachment to create attachment use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64 and filename
      */
     fun sendChatMessage(message: String?, attachment: InAppChatMobileAttachment? = null)
-    
-    ...
+
+    /**
+     * Set the theme of the Livechat Widget.
+     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
+     * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
+     *
+     * Function allows to change widget theme while chat is shown - in runtime.
+     * If you set widget theme before chat is initialized by [InAppChatView.init] the theme will be used once chat is loaded.
+     *
+     * @param widgetThemeName unique theme name, empty or blank value is ignored
+     */
+    fun setWidgetTheme(widgetThemeName: String)
 }
 ```
 
@@ -1043,7 +1043,7 @@ public class InAppChatView {
     public void restartConnection();
     public void stopConnection();
     public void setLanguage(@NotNull Locale locale);
-    public void sendContextualMetaData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
+    public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
     public void showThreadList();
     public void sendInputDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
@@ -1055,8 +1055,7 @@ public class InAppChatView {
     public void setErrorsHandler(@NotNull InAppChatView.ErrorsHandler errorsHandler);
     @NotNull public InAppChatView.ErrorsHandler getErrorsHandler();
     @NotNull public InAppChatView.ErrorsHandler getDefaultErrorsHandler();
-    
-    ...
+    public void setWidgetTheme(@NotNull String widgetThemeName);
 }
 ```
 
@@ -1151,6 +1150,10 @@ chat.sendContextualData("{name: 'Robert'}", true);
 
 > ### Note:
 > If you use [InAppChat as View](#display-an-in-app-chat-as-view) you must use `InAppChatView` function `public void sendContextualMetaData(@NotNull String data, @NotNull Boolean 
+> allMultiThreadStrategy);` to send contextual data.
+
+> ### Note:
+> If you use [InAppChat as View](#display-an-in-app-chat-as-view) you must use `InAppChatView` function `public void sendContextualData(@NotNull String data, @NotNull Boolean 
 > allMultiThreadStrategy);` to send contextual data.
 
 # Multiple chat threads
@@ -1275,3 +1278,23 @@ InAppChat.getInstance(context).inAppChatScreen().show();
 
 InAppChat [demo application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application-guide) provided within the Mobile Messaging SDK offers a functional interface for
 testing the authentication use case (you just need to set your `WIDGET_ID` and `WIDGET_SECRET_KEY_JSON` values in `MainActivity.java` - `chat` flavour).
+
+# Troubleshooting
+
+If you face any issue using the InAppChat, specially on the first time integration, we encourage to try your [Example application](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Example-application-guide), as this may give you a hint of potential mistakes. An example of the most common issues our integrators face:
+
+1. The chat content appears blank, and the text input fields is disabled.
+
+InAppChat should only be presented once it is activated using `InAppChat.getInstance(context).activate()` and valid [`pushRegistrationId`](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID%3F) is obtained. If you try to present it otherwise, the connection won't be established, and chat will be blank. There are also another reasons why InAppChat is not loaded, from incorrect/missing `infobip_application_code`, to badly defined Livechat widget in Infobip's web portal. Usually, the logs from Logcat will give you a hint of the issue, and re-checking this guide, or comparing with our Example application, should be enough to successfully integrate InAppChat. But if the issue continues, don't hesitate to contact our support or ask for help here in our repository's [Issues section](https://github.com/infobip/mobile-messaging-sdk-huawei/issues).
+
+2. My InAppChat is activated and I have `pushRegistrationId`, but the chat keeps appearing blank.
+
+If your [Livechat widget](https://portal.infobip.com/apps/livechat/widgets/) setup in _Installation and Security_ tab has enabled _Authenticate users on mobile using JSON Web Token_, make sure you [provided to InAppChat a correct JSON Web Token](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#authenticated-chat). If you enabled it by mistake, disable it.
+
+3. I get in the logs an error about no `pushRegistrationId`.
+
+Please re-check the [quick start guide](https://github.com/infobip/mobile-messaging-sdk-huawei#quick-start-guide) and the steps mentioned above.
+
+4. When a chat push notification is tapped, the app is invoked, and remains wherever it previously was - but I want it to display the chat related to the push notification I tapped.
+
+InAppChat cannot present itself: if needs the parent application (your app) to present it. So, when a push notification is tapped, your app needs to recognise that event, and present the chat if you wish so. You can detect when a push notification is tapped, its nature and content, by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Library-events). For this case, the event you are looking for is called [`NOTIFICATION_TAPPED`](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Library-events#notification_tapped).
