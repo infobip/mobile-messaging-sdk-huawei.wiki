@@ -474,7 +474,9 @@ receive with intents in broadcast receivers:
 | --- | --- | --- |
 | [`CHAT_CONFIGURATION_SYNCED`](#chat_configuration_synced) | | Triggered when chat configuration is synchronized. |
 | [`UNREAD_MESSAGES_COUNTER_UPDATED`](#unread_messages_counter_updated) | Unread messages count | Triggered when number of unread messages is changed. |
-| [`CHAT_VIEW_CHANGED`](#chat_view_changed) | InAppChat view name | Triggered when when view in InAppChat is changed. |
+| [`CHAT_VIEW_CHANGED`](#chat_view_changed) | InAppChat view name | Triggered when view in InAppChat is changed. |
+| [`CHAT_AVAILABILITY_UPDATED`](#chat_availability_updated) | Boolean telling if chat is available | Triggered when chat availability is updated.|
+
 
 You will need to register receiver for each event of interest. In your receiver you will be able to process parameters according to the table above, for example:
 
