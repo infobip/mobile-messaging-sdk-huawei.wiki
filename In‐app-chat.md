@@ -567,10 +567,15 @@ class InAppChatFragment {
     /**
      * Set contextual data of the Livechat Widget.
      *
-     * It does nothing if [InAppChatFragment] is not attached.
+     * If the function is called when [InAppChatFragment] is attached and the chat is loaded,
+     * data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
+     *
+     * Every function invocation will overwrite the previous contextual data.
+     *
      *
      * @param data                   contextual data in the form of JSON string
      * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
+     * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
      */
     fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
 
@@ -947,10 +952,16 @@ class InAppChatView {
     fun setLanguage(locale: Locale)
 
     /**
-     * Set contextual data of the Livechat Widget
+     * Set contextual data of the Livechat Widget.
+     *
+     * If the function is called when the chat is loaded,
+     * data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
+     *
+     * Every function invocation will overwrite the previous contextual data.
      *
      * @param data                   contextual data in the form of JSON string
      * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
+     * @see [InAppChatView.EventsListener.onChatLoaded] to detect if chat is loaded
      */
     fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
 
@@ -1594,16 +1605,29 @@ InAppChat.getInstance(context).setLanguage("es-ES");
 ```
 
 # Sending Contextual Data / Metadata
-It is possible to send contextual data / metadata to Infobip’s Conversations via In-App Chat SDK. The data can be send any time, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). The data sent will be automatically linked to the conversationId and accountId internally.
-There are two parameters:
-1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
+It is possible to send contextual data / metadata to Infobip’s Conversations via the In-App chat SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent
+data will overwrite the previously sent contextual data.
+
+There are two possible scenarios:
+
+1. Contextual data is sent **before chat is present and loaded**. In-app chat SDK stores the data and automatically sends it once the chat is loaded.
+2. Contextual data is sent when **chat is present and loaded**. In a single thread, the data will be sent to an open conversation. In [multi-thread](#multiple-chat-threads), LiveChat widget tracks a list of open conversations, and based on the strategy, it will either send it to a currently `ACTIVE` conversation or `ALL` conversations.
+
+### Multi-thread strategy
+In-app chat supports having [multiple conversations](#multiple-chat-threads) between an agent and a customer. Considering this, In-app chat needs to know to which conversations send contextual data:
+- `ACTIVE` - sends metadata to a currently active conversation
+- `ALL` - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
+
+In-app chat SDK function to send contextual data has two parameters:
+1. The mandatory data, sent as string, in a format of JavaScript objects and values (for guidance, it must be accepted by JSON.stringify())
 2. An optional parameter, a multithread strategy that can be omitted and will use `false` as a default value. Possible values are:
-    - `true` = metadata sent to "ALL" non-closed conversations for a widget
-    - `false` = metadata sent to "ACTIVE" only conversation for a widget
+    - `true` = metadata sent to `ALL` non-closed conversations for a widget
+    - `false` = metadata sent to `ACTIVE` only conversation for a widget
 
 Usage:
+
 ```java
-InAppChat chat = InAppChat.getInstance(context)
+InAppChat chat = InAppChat.getInstance(context);
 // Present and wait till the chat is loaded and ready, then simply call
 chat.sendContextualData("{name: 'Robert'}");
 // or with multithread flag
@@ -1611,12 +1635,9 @@ chat.sendContextualData("{name: 'Robert'}", true);
 ```
 
 > ### Note:
-> If you use [InAppChat as View](#display-an-in-app-chat-as-view) you must use `InAppChatView` function `public void sendContextualMetaData(@NotNull String data, @NotNull Boolean 
-> allMultiThreadStrategy);` to send contextual data.
+> If you use [InAppChat as View](#display-an-in-app-chat-as-view) you must use `InAppChatView` [public function](#inappchatview-public-functions) to send contextual data.
+> If you use [InAppChat as Fragment](#display-an-in-app-chat-as-fragment) you must use `InAppChatFragment` [public function](#inappchatfragment-public-functions) to send contextual data.
 
-> ### Note:
-> If you use [InAppChat as View](#display-an-in-app-chat-as-view) you must use `InAppChatView` function `public void sendContextualData(@NotNull String data, @NotNull Boolean 
-> allMultiThreadStrategy);` to send contextual data.
 
 # Multiple chat threads
 
@@ -1635,7 +1656,7 @@ When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multit
 The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side. But there is something you may need to consider regarding navigation bar and the back button:
 
 InAppChat, when multiple threads are in use, need to take control over the back button to allow a return to the threads list. In other words: InAppChat will handle internal back navigation logic.
-For this reason, if you show InAppChat as fragment, it is mandatory to implement `InAppChatFragment.InAppChatActionBarProvider` in your UI component as shown in example below.
+For this reason, if you show [InAppChat as fragment](#display-an-in-app-chat-as-fragment), it is mandatory to implement `InAppChatFragment.InAppChatActionBarProvider` in your UI component as shown in example below.
 If you show InAppChat as activity it is not required to implement `InAppChatFragment.InAppChatActionBarProvider`.
 
 ```kotlin
