@@ -13,6 +13,7 @@
 - [Customize In-app chat](#customize-an-in-app-chat)
   - [Android theme](#android-theme)
   - [Livechat widget theme](#livechat-widget-theme)
+- [Customize notifications](#customize-notifications)
 - [Handle notification taps](#handle-notification-taps)
 - [In-app chat events](#in-app-chat-events)
 - [Attachments](#attachments)
@@ -1308,6 +1309,28 @@ InAppChat.getInstance(context).setWidgetTheme("myThemeName");
 The correct way to deal with dark and light mode is to set [Android theme](#android-theme) together with [Livechat widget theme](#livechat-widget-theme) in run-time, as explained in previous section.
 This means, you are responsible for checking the current system mode, and apply the desired themes. The old way of dealing with dark mode is now deprecated, and its use is not recommended at all.
 It will be removed in a future release.
+
+# Customize notifications
+
+Set title and message body in in-app chat notifications and override default values.
+Default value for title is `Chat message`.
+Default value for body is original message content from push notification.
+To use default values again you have to set `setChatPushTitle(null)` and `setChatPushBody(null)`.
+
+
+```kotlin
+InAppChat.getInstance(context).setChatPushTitle("Custom chat push title")
+InAppChat.getInstance(context).setChatPushBody("Custom chat push body")
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChat.getInstance(context).setChatPushTitle("Custom chat push title");
+InAppChat.getInstance(context).setChatPushBody("Custom chat push body");
+```
+</p>
+</details>
 
 ## Handle notification taps
 
