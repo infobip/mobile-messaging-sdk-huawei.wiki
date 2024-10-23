@@ -1,3 +1,4 @@
+* [Migration from `6.7.x` to `7.x.x`](#migration-from-67x-to-7xx)
 * [Migration from `6.2.x` to `6.3.x`](#migration-from-62x-to-63x)
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
@@ -5,6 +6,20 @@
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration to Maven Central Repository - 2.1.0 version](#migration-to-maven-central-repository---210-version)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from '6.7.x' to '7.x.x'
+
+> Geofencing feature is **DEPRECATED** and not supported from SDK version [7.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases) onwards.
+
+Since Geofencing feature is deprecated, you might have geo messages table remain on devices database (if you used this feature). To remove the table, you can implement the following code:
+```SQL
+    SQLiteDatabase db = this.getWritableDatabase();
+    db.execSQL("DROP TABLE IF EXISTS geo_messages");
+```
+
+Scheduled jobs for Geofencing are removed from the system and no longer supported:
+* GEO_TRANSITION_JOB_ID
+* GEO_CONSISTENCY_JOB_ID
 
 ## Migration from '6.2.x' to '6.3.x'
 

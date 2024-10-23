@@ -1,3 +1,7 @@
+> ### **Notice!**
+> Geofencing feature is **DEPRECATED** and not supported from SDK version [7.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases) onwards.
+
+
 Starting from [3.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/3.0.0) version process of requesting permissions for Geofencing feature could be easier. Mobile Messaging SDK could request permissions automatically for you.
 
 ## How it works
