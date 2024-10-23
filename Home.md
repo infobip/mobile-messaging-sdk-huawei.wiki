@@ -14,8 +14,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 ## Features and APIs
 * [Library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events)
 * [Server errors](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Server-errors)
-* [User profile](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-profile)
-  - [Users and installations](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations)
+* [Users and installations](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations)
   - [Events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events)
   - [Personalization implementation for mobile apps with authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Personalization-implementation-for-mobile-apps-with-authorization)
 * Messages and notifications management
@@ -29,7 +28,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [In-app notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications)
 * [Inbox](Inbox)
   - [Inbox authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Inbox-authorization)
-* [Geofencing Api](Geofencing-API.md)
+* [~~Geofencing API~~ DEPRECATED](Geofencing-API)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Privacy-settings)
 * [In-app chat](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/In‐app-chat)
