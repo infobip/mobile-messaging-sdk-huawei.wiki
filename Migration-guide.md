@@ -1,3 +1,4 @@
+* [Changes in documentation](#changes-in-documentation)
 * [Migration from `6.7.x` to `7.x.x`](#migration-from-67x-to-7xx)
 * [Migration from `6.2.x` to `6.3.x`](#migration-from-62x-to-63x)
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
@@ -6,6 +7,10 @@
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration to Maven Central Repository - 2.1.0 version](#migration-to-maven-central-repository---210-version)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Changes in documentation
+
+`Basic In-App notifications` renamed to [Mirror Push notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-messages).
 
 ## Migration from '6.7.x' to '7.x.x'
 
