@@ -1,4 +1,4 @@
-**Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).**
+**Find out more about the Live chat product in the [Infobip docs](https://www.infobip.com/docs/live-chat).**
 
 - [Intro](#intro)
 - [Requirements](#requirements)
@@ -10,7 +10,7 @@
 - [Advanced](#advanced)
   - [Display an in-app chat as fragment](#display-an-in-app-chat-as-fragment)
   - [Display an in-app chat as view](#display-an-in-app-chat-as-view)
-- [Customize In-app chat](#customize-an-in-app-chat)
+- [Customize an In-app chat](#customize-an-in-app-chat)
   - [Android theme](#android-theme)
   - [Livechat widget theme](#livechat-widget-theme)
 - [Customize notifications](#customize-notifications)
@@ -27,6 +27,7 @@
 - [Sending Contextual Data / Metadata](#sending-contextual-data--metadata)
 - [Multiple chat threads](#multiple-chat-threads)
 - [Authenticated chat](#authenticated-chat)
+- [Livechat Widget API](#livechat-widget-api)
 - [Troubleshooting](#troubleshooting)
 
 # Intro
@@ -36,7 +37,7 @@ In-app chat is a mobile component for connecting and interacting with the [Infob
 # Requirements
 
 - Android Studio
-- Supported API Levels: 21 (Android 5.0 - Lollipop) - 33 (Android 13.0 - Tiramisu)
+- Supported API Levels: 21 (Android 5.0 - Lollipop) - 35 (Android 15.0 - Vanilla Ice Cream)
 - HMS Core (APK) 4.0.0.300 or later
 - [AppGallery](https://huaweimobileservices.com/appgallery/)
 - [AndroidX](https://developer.android.com/jetpack/androidx/migrate)
@@ -67,7 +68,7 @@ In-app chat requires from you a careful setup, both in your mobile app and in yo
 ```
 dependencies {
     ...
-    implementation "com.infobip:infobip-mobile-messaging-huawei-chat-sdk:6.+@aar"
+    implementation "com.infobip:infobip-mobile-messaging-huawei-chat-sdk:7.+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
     //since version 4.0 you need to add following depencies (if you do not have them already)
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:+'
@@ -90,11 +91,11 @@ MobileMessaging SDK:
 </p>
 </details>
 
-Now you can start sending messages.
+Now, you can start sending messages.
 
 # Display an In-app chat screen
 
-The In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. You need to start chat view with just one line of code:
+The In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. You can initialize a chat view with just one line of code:
 
 ```kotlin
 InAppChat.getInstance(context).inAppChatScreen().show()
@@ -117,17 +118,17 @@ In-app chat SDK provides also another more flexible and customizable ways to sho
 
 Once your app is installed, it is assigned a set of IDs for receiving push notifications and connecting to LiveChat. Additionally, a mostly empty "person" entity is automatically created on the Infobip side as part of the installation. For more details, see another page explaining [users and installations terminology](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations).
 
-While having an anonymous customer/person fits some use cases, most likely you'll have an authenticated customer you can/want to identify (for example, by their email, phone number, or some other unique ID). To do so, use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id) of the Mobile messaging SDK. You can link your customer to your app installation and also you'll be able to recover a chat history with that customer.
+While having an anonymous customer/person fits some use cases, most likely you'll have an authenticated customer you can/want to identify (for example, by their email, phone number, or some other unique ID). To do so, use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers) of the Mobile messaging SDK. You can link your customer to your app installation and also you'll be able to recover a chat history with that customer.
 
-Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id). Next time the chat shows up, previously sent messages will be present, recovering the open conversation.
+Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers). Next time the chat shows up, previously sent messages will be present, recovering the open conversation.
 
 There is also an option to [depersonalize](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#depersonalization) a customer. This reverts the customer to its original, anonymous state emptying the chat history. This is a common/suggested practice for log-out flows.
 
 # Advanced
 
-In-app chat screen consists of 3 UI components: **navigation toolbar**, **messages list** and **message input**. In-app chat SDK provides 3 ways how to show a chat. Every approach allows you different level of difficulty to integrate and control over the chat. It is up to you to pick the way matching your needs:
+In-app chat screen consists of a 3 UI components: **navigation toolbar**, **messages list** and **message input**. The In-app chat SDK provides 3 approaches to display a chat. Every approach allows for different level of difficulty to integrate and control the chat. It is up to you to choose the approach that matches your needs:
 
-1. `InAppChatScreen` - It is easiest and fastest way how to integrate and show chat. It shows activity - full screen chat with all 3 UI components. You don't need to handle anything. All UI components works together smoothly. To show the activity see [Display an In-app chat screen](#display-an-in-app-chat-screen) section.
+1. `InAppChatScreen` - It is the easiest and the fastest way to integrate and show a chat. It shows activity - full screen chat with all 3 UI components. You don't need to handle anything. All UI components work together smoothly. To show the activity, see the [Display an In-app chat screen](#display-an-in-app-chat-screen) section.
 2. `InAppChatFragment` - If you want to show chat in own activity, you can embed the chat fragment. The fragment shows chat with all 3 UI components by default. There is an option to hide default navigation toolbar or message input and implement own one. To integrate the fragment see [Display an in-app chat as fragment](#display-an-in-app-chat-as-fragment) section.
 3. `InAppChatView` - It is just messages list UI component, without navigation toolbar and message input. It is Android view, you can place it in a screen as you wish. You have full control over the chat. To integrate the view see [Display an in-app chat as view](#display-an-in-app-chat-as-view) section.
 
@@ -135,12 +136,16 @@ In-app chat screen consists of 3 UI components: **navigation toolbar**, **messag
 
 There are 2 options how to show `InAppChatFragment`:
 
-1. Assisted approach - Fragment instance is created and managed by In-app chat SDK. You can only show and hide fragment. It is similar solution as `InAppChatScreen`, only difference is you can embed fragment into your custom activity. Fragment shows navigation toolbar with logic for internal navigation in [chat with multiple thread](#multiple-chat-threads). Fragment shows also message input with logic required to send messages and attachments, including permissions requests. You have no option hide UI components. To show fragment see [assisted approach](#assisted-approach) section.
+1. **[DEPRECATED]** Assisted approach - Fragment instance is created and managed by the In-app chat SDK. You can only show and hide a fragment. It is a similar solution to the one in the `InAppChatScreen`. The only difference is that you can embed a fragment into your custom activity. A fragment shows a navigation toolbar with the logic for internal navigation in a [chat with multiple thread](#multiple-chat-threads). A fragment shows also a message input with the logic required to send messages and attachments, including permissions requests. You have no option to hide UI components. To show a fragment, see the [assisted approach](#assisted-approach) section.
 2. Full ownership - You create and show instance of `InAppChatFragment`. Fragment offers many public properties and functions what provides you significant flexibility. You can control visibility of chat UI components. To show fragment see [Full ownership](#full-ownership) section.
 
 ### Assisted approach
 
-To set up your Activity for using `InAppChatFragment` follow the steps below. Full code can be checked in the [ChatExample](https://github.com/infobip/mobile-messaging-sdk-huawei/blob/master/infobip-mobile-messaging-huawei-demo/src/chat/java/org/infobip/mobile/messaging/demo/MainActivity.java)).
+> ### Warning:
+>
+> We have deprecated assisted approach and it will be removed in near future, use [full ownership](#full-ownership) approach instead.
+
+To set up your Activity for using `InAppChatFragment` follow the steps below. Full code can be checked in the [ChatExample](https://github.com/infobip/mobile-messaging-sdk-huawei/blob/master/infobip-mobile-messaging-huawei-demo/src/chat/java/org/infobip/mobile/messaging/demo/MainActivity.java).
 
 1. Create a layout in your `activity.xml` to use it as a container for the fragment.
    For `MainActivity` from the ChatExample we used `FrameLayout` - [activity_main.xml](https://github.com/infobip/mobile-messaging-sdk-huawei/blob/master/infobip-mobile-messaging-huawei-demo/src/chat/res/layout/activity_main.xml)
@@ -235,7 +240,7 @@ You can control visibility of navigation toolbar and message input. You can deci
 content, there are steps we recommend you to follow:
 
 1. Create instance `InAppChatFragment` instance and set UI components visibility.
-2. Set `InAppChatFragment.EventsListener` chat events listener. Interface provides various useful callbacks. It is required when you implement custom navigation toolbar, and you want to support [multiple chat threads](#multiple-chat-threads) feature.
+2. Set `InAppChatFragment.EventsListener` chat events listener. Interface provides various useful callbacks. It is required when you implement custom navigation toolbar, and you want to support [multiple chat threads](#multiple-chat-threads) feature. You can use `DefaultInAppChatFragmentEventsListener` to override only necessary methods.
 3. Handle InAppChat's errors on your own by implementing the `InAppChatFragment.ErrorsHandler` interface. The `InAppChatFragment.defaultErrorHandler` property exposes its default error handler.
 
 ```kotlin
@@ -254,81 +259,84 @@ class MainActivity: AppCompatActivity() {
         //2. Set events listener
         fragment.eventsListener = object : InAppChatFragment.EventsListener {
 
-            /**
-             * Called once chat has been loaded and connection established.
-             *
-             * @param controlsEnabled true if chat is loaded and connected without errors, false otherwise
-             */
-            override fun onChatLoaded(controlsEnabled: Boolean) {}
+            override fun onChatLoadingFinished(result: LivechatWidgetResult<Unit>) {
+                //Chat has been loaded and connection established.
+            }
 
-            /**
-             * Chat connection has been stopped.
-             */
-            override fun onChatDisconnected() {}
+            override fun onChatConnectionPaused(result: LivechatWidgetResult<Unit>) {
+                //Chat connection has been paused.
+            }
 
-            /**
-             * Chat connection has been re-established.
-             */
-            override fun onChatReconnected() {}
+            override fun onChatConnectionResumed(result: LivechatWidgetResult<Unit>) {
+                //Chat connection has been resumed.
+            }
 
-            /**
-             * Chat controls visibility has changed.
-             *
-             * @param isVisible true if controls are visible, false otherwise
-             */
-            override fun onChatControlsVisibilityChanged(isVisible: Boolean) {}
+            override fun onChatMessageSent(result: LivechatWidgetResult<String?>) {
+                //Called when chat message is sent.
+            }
 
-            /**
-             * Chat view has changed.
-             *
-             * @param widgetView current chat view
-             */
-            override fun onChatViewChanged(widgetView: InAppChatWidgetView) {}
+            override fun onChatDraftSent(result: LivechatWidgetResult<String?>) {
+                //Called when chat draft message is sent.
+            }
 
-            /**
-             * Chat [WidgetInfo] has been updated.
-             *
-             * @param widgetInfo updated widget info
-             */
-            override fun onChatWidgetInfoUpdated(widgetInfo: WidgetInfo) {}
+            override fun onChatContextualDataSent(result: LivechatWidgetResult<String?>) {
+                //Called when chat contextual data are sent.
+            }
 
-            /**
-             * Chat theme has changed.
-             *
-             * @param widgetThemeName name of the applied theme
-             */
-            override fun onChatWidgetThemeChanged(widgetThemeName: String) {}
+            override fun onChatThreadsReceived(result: LivechatWidgetResult<LivechatWidgetThreads>) {
+                //Called when chat threads were requested.
+            }
 
-            /**
-             * Chat message has been received.
-             *
-             * @param rawMessage raw message received by the chat
-             */
-            override fun onChatRawMessageReceived(rawMessage: String) {}
-            
-            /**
-             * Called when attachment from chat has been interacted.
-             *
-             * It allows you to handle attachment preview on your own. Return true if you handled attachment preview.
-             * Return false to let [InAppChatFragment] handle attachment preview.
-             *
-             * @param url attachment url
-             * @param type attachment type
-             * @param caption attachment caption
-             * @return true if attachment preview has been handled, false otherwise
-             */
-            override fun onAttachmentPreviewOpened(
+            override fun onChatActiveThreadReceived(result: LivechatWidgetResult<LivechatWidgetThread?>) {
+                //Called when chat active thread was requested.
+                //Success result can contains null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
+            }
+
+            override fun onChatThreadShown(result: LivechatWidgetResult<LivechatWidgetThread>) {
+                //Called when chat thread is shown.
+            }
+
+            override fun onChatThreadListShown(result: LivechatWidgetResult<Unit>) {
+                //Called when chat thread list is shown.
+            }
+
+            override fun onChatLanguageChanged(result: LivechatWidgetResult<String?>) {
+                //Called when chat language has been changed.
+            }
+
+            override fun onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>) {
+                //Called when chat theme has been changed.
+            }
+
+            override fun onChatControlsVisibilityChanged(isVisible: Boolean) {
+                //Chat controls visibility has changed.
+            }
+
+            override fun onChatViewChanged(widgetView: LivechatWidgetView) {
+                //Chat view has changed.
+            }
+
+            override fun onChatWidgetInfoUpdated(widgetInfo: WidgetInfo) {
+                //Chat [WidgetInfo] has been updated.
+            }
+
+            override fun onChatRawMessageReceived(rawMessage: String) {
+                //Chat message has been received.
+            }
+
+            override fun onChatAttachmentPreviewOpened(
                 url: String?,
                 type: String?,
                 caption: String?
             ): Boolean {
+                //Called when attachment from chat has been interacted.
+                //It allows you to handle attachment preview on your own. Return true if you handled attachment preview.
+                //Return false to let [InAppChatFragment] handle attachment preview.
                 return false
             }
 
-            /**
-             * Called by default InAppChat's Toolbar back navigation logic to exit chat. You are supposed to hide/remove [InAppChatFragment].
-             */
             override fun onExitChatPressed() {
+                //Called by default InAppChat's Toolbar back navigation logic to exit chat. You are supposed to hide/remove [InAppChatFragment].
                 supportFragmentManager
                     .beginTransaction()
                     .remove(fragment)
@@ -385,87 +393,97 @@ class MainActivity extends AppCompatActivity {
         //2. Set events listener
         fragment.setEventsListener(new InAppChatFragment.EventsListener() {
 
-            /**
-             * Called once chat has been loaded and connection established.
-             *
-             * @param controlsEnabled true if chat is loaded and connected without errors, false otherwise
-             */
             @Override
-            public void onChatLoaded(boolean controlsEnabled) {}
+            public void onChatLoadingFinished(@NonNull LivechatWidgetResult<Unit> result) {
+               //Called once chat has been loaded and connection established. 
+            }
 
-            /**
-             * Chat connection has been stopped.
-             */
             @Override
-            public void onChatDisconnected() {}
+            public void onChatConnectionPaused(@NonNull LivechatWidgetResult<Unit> result) {
+                //Chat connection has been paused.
+            }
 
-            /**
-             * Chat connection has been re-established.
-             */
             @Override
-            public void onChatReconnected() {}
+            public void onChatConnectionResumed(@NonNull LivechatWidgetResult<Unit> result) {
+                //Chat connection has been resumed.
+            }
 
-            /**
-             * Chat controls visibility has changed.
-             *
-             * @param isVisible true if controls are visible, false otherwise
-             */
             @Override
-            public void onChatControlsVisibilityChanged(boolean isVisible) {}
+            public void onChatMessageSent(@NonNull LivechatWidgetResult<String> result) {
+                //Called when chat message is sent.
+            }
 
-            /**
-             * Chat view has changed.
-             *
-             * @param widgetView current chat view
-             */
             @Override
-            public void onChatViewChanged(@NonNull InAppChatWidgetView widgetView) {}
+            public void onChatDraftSent(@NonNull LivechatWidgetResult<String> result) {
+                //Called when chat draft message is sent.
+            }
 
-            /**
-             * Chat [WidgetInfo] has been updated.
-             *
-             * @param widgetInfo updated widget info
-             */
             @Override
-            public void onChatWidgetInfoUpdated(@NonNull WidgetInfo widgetInfo) {}
+            public void onChatContextualDataSent(@NonNull LivechatWidgetResult<String> result) {
+                //Called when chat contextual data are sent.
+            }
 
-            /**
-             * Chat theme has changed.
-             *
-             * @param widgetThemeName name of the applied theme
-             */
             @Override
-            public void onChatWidgetThemeChanged(@NonNull String widgetThemeName) {}
+            public void onChatThreadsReceived(@NonNull LivechatWidgetResult<LivechatWidgetThreads> result) {
+                //Called when chat threads were requested.
+            }
 
-            /**
-             * Chat message has been received.
-             *
-             * @param rawMessage raw message received by the chat
-             */
             @Override
-            public void onChatRawMessageReceived(@NonNull String rawMessage) {}
+            public void onChatActiveThreadReceived(@NonNull LivechatWidgetResult<LivechatWidgetThread> result) {
+                //Called when chat active thread was requested.
+                //Success result can contain null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
+            }
+
+            @Override
+            public void onChatThreadShown(@NonNull LivechatWidgetResult<LivechatWidgetThread> result) {
+                //Called when chat thread is shown.
+            }
+
+            @Override
+            public void onChatThreadListShown(@NonNull LivechatWidgetResult<Unit> result) {
+                //Called when chat thread list is shown.
+            }
+
+            @Override public void onChatLanguageChanged(@NonNull LivechatWidgetResult<String> result) {
+                //Called when chat language has been changed.
+            }
             
-            /**
-             * Called when attachment from chat has been interacted.
-             *
-             * It allows you to handle attachment preview on your own. Return true if you handled attachment preview.
-             * Return false to let [InAppChatFragment] handle attachment preview.
-             *
-             * @param url attachment url
-             * @param type attachment type
-             * @param caption attachment caption
-             * @return true if attachment preview has been handled, false otherwise
-             */
             @Override
-            public boolean onAttachmentPreviewOpened(@Nullable String url, @Nullable String type, @Nullable String caption) {
+            public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
+                //Called when chat theme has been changed.
+            }
+
+            @Override
+            public void onChatControlsVisibilityChanged(boolean isVisible) {
+                //Chat controls visibility has changed.
+            }
+
+            @Override
+            public void onChatViewChanged(@NonNull LivechatWidgetView widgetView) {
+                //Chat view has changed.
+            }
+
+            @Override
+            public void onChatWidgetInfoUpdated(@NonNull WidgetInfo widgetInfo) {
+                //Chat [WidgetInfo] has been updated.
+            }
+
+            @Override
+            public void onChatRawMessageReceived(@NonNull String rawMessage) {
+                //Chat message has been received.
+            }
+
+            @Override
+            public boolean onChatAttachmentPreviewOpened(@Nullable String url, @Nullable String type, @Nullable String caption) {
+                //Called when attachment from chat has been interacted.
+                //It allows you to handle attachment preview on your own. Return true if you handled attachment preview.
+                //Return false to let [InAppChatFragment] handle attachment preview.
                 return false;
             }
 
-            /**
-             * Called by default InAppChat's Toolbar back navigation logic to exit chat. You are supposed to hide/remove [InAppChatFragment].
-             */
             @Override
             public void onExitChatPressed() {
+                // Called by default InAppChat's Toolbar back navigation logic to exit chat. You are supposed to hide/remove [InAppChatFragment].
                 getSupportFragmentManager()
                         .beginTransaction()
                         .remove(fragment)
@@ -536,7 +554,7 @@ class InAppChatFragment {
      * You can use [InAppChatFragment.navigateBackOrCloseChat] for default back navigation logic,
      * what handles internal multithread widget navigation together with android native navigation.
      * In case you want to handle back navigation on your own, there is [InAppChatFragment.showThreadList]
-     * to navigate from [InAppChatWidgetView.THREAD] back to [InAppChatWidgetView.THREAD_LIST] in multithread widget.
+     * to navigate from [LivechatWidgetView.THREAD] back to [LivechatWidgetView.THREAD_LIST] in multithread widget.
      */
     var withToolbar: Boolean = true
 
@@ -577,11 +595,28 @@ class InAppChatFragment {
     /**
      * Set the language of the Livechat Widget.
      *
-     * It does nothing if [InAppChatFragment] is not attached.
+     * Does nothing if [InAppChatFragment] not attached.
      *
      * @param locale locale's language is used by Livechat Widget and native parts
      */
+    @Deprecated("Use setLanguage(LivechatWidgetLanguage) instead")
     fun setLanguage(locale: Locale)
+
+    /**
+     * Set InAppChat language
+     *
+     * Does nothing if [InAppChatFragment] not attached.
+     *
+     * @param language language is used by Livechat Widget and InAppChat native parts
+     */
+    fun setLanguage(language: LivechatWidgetLanguage)
+
+    /**
+     * Returns current in-app chat language
+     *
+     * @return current in-app chat language or default LivechatWidgetLanguage.ENGLISH
+     */
+    fun getLanguage(): LivechatWidgetLanguage
 
     /**
      * Set contextual data of the Livechat Widget.
@@ -611,20 +646,12 @@ class InAppChatFragment {
      * @param flag multithread strategy [MultithreadStrategy]
      * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
      */
-    fun sendContextualData(data: String, flag: MultithreadStrategy)
-
-    /**
-     * Navigates Livechat widget from [InAppChatWidgetView.THREAD] back to [InAppChatWidgetView.THREAD_LIST]
-     * destination in multithread widget. It does nothing if widget is not multithread.
-     *
-     * It does nothing if [InAppChatFragment] is not attached.
-     */
-    fun showThreadList()
-
+    fun sendContextualData(data: String, strategy: MultithreadStrategy)
+    
     /**
      * Sends draft message to be show in chat to peer's chat.
      *
-     * It does nothing if [InAppChatFragment] is not attached.
+     * Does nothing if [InAppChatFragment] not attached.
      *
      * @param draft message
      */
@@ -633,7 +660,7 @@ class InAppChatFragment {
     /**
      * Sends message to the chat with optional [InAppChatMobileAttachment].
      *
-     * It does nothing if [InAppChatFragment] is not attached.
+     * Does nothing if [InAppChatFragment] not attached.
      *
      * @param message message to be send, max length allowed is 4096 characters
      * @param attachment to create attachment use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64 and filename
@@ -648,21 +675,65 @@ class InAppChatFragment {
      * Function allows to change widget theme while chat is shown - in runtime.
      * If you set widget theme before [InAppChatFragment] is shown the theme will be used once chat is loaded.
      *
-     * It does nothing if [InAppChatFragment] is not attached.
+     * Does nothing if [InAppChatFragment] not attached.
      *
      * @param widgetThemeName unique theme name, empty or blank value is ignored
      */
     fun setWidgetTheme(widgetThemeName: String)
 
     /**
+     * Returns current livechat widget theme.
+     *
+     * @return applied theme name of livechat widget
+     */
+    fun getWidgetTheme(): String?
+
+    /**
      * Executes back navigation. In multithread widget it handles internal navigation
-     * from [InAppChatWidgetView.THREAD] back to [InAppChatWidgetView.THREAD_LIST] using
+     * from [LivechatWidgetView.THREAD] back to [LivechatWidgetView.THREAD_LIST] using
      * [InAppChatFragment.showThreadList], otherwise it triggers [InAppChatFragment.EventsListener.onExitChatPressed] event
      * and [InAppChatFragment.InAppChatActionBarProvider.onInAppChatBackPressed].
      *
      * It is default InAppChatFragment back navigation logic.
      */
     fun navigateBackOrCloseChat()
+
+    /**
+     * Requests current threads from livechat widget.
+     *
+     * Does nothing if [InAppChatFragment] not attached.
+     *
+     * You can observe result by [InAppChatFragment.EventsListener.onChatThreadsReceived] event.
+     */
+    fun getThreads()
+
+    /**
+     * Requests shown thread - active from livechat widget.
+     *
+     * Does nothing if [InAppChatFragment] not attached.
+     *
+     * You can observe result by [InAppChatFragment.EventsListener.onChatActiveThreadReceived] event.
+     */
+    fun getActiveThread()
+
+    /**
+     * Navigates livechat widget to thread specified by provided [threadId].
+     *
+     * Does nothing if [InAppChatFragment] not attached.
+     *
+     * You can observe result by [InAppChatFragment.EventsListener.onChatThreadShown] event.
+     *
+     * @param threadId thread to be shown
+     */
+    fun showThread(threadId: String)
+
+    /**
+     * Navigates Livechat widget from [LivechatWidgetView.THREAD] back to [LivechatWidgetView.THREAD_LIST]
+     * destination in multithread widget. Does nothing if livechat widget not multithread.
+     *
+     * Does nothing if [InAppChatFragment] not attached.
+     */
+    fun showThreadList()
 }
 ```
 
@@ -686,14 +757,20 @@ public class InAppChatFragment {
     @NotNull public Boolean getDisconnectChatWhenHidden();
     public void setHandleBackPress(@NotNull Boolean handleBackPress);
     @NotNull public Boolean getHandleBackPress();
-    public void setLanguage(@NotNull Locale locale);
+    @Deprecated public void setLanguage(@NotNull Locale locale);
+    public void setLanguage(@NotNull LivechatWidgetLanguage language);
+    @NotNull public LivechatWidgetLanguage getLanguage();
     @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
     public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
-    public void showThreadList();
     public void sendChatMessageDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
     public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
     public void setWidgetTheme(@NotNull String widgetThemeName);
+    @Nullable public String getWidgetTheme();
+    public void getThreads();
+    public void getActiveThread();
+    public void showThread(@NotNull String threadId);
+    public void showThreadList();
     public void navigateBackOrCloseChat();
 }
 ```
@@ -707,7 +784,7 @@ Full code of example integration of `InAppChatView` can be checked in the [ChatE
 
 Starting from [4.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/4.0.0) version, we introduced `InAppChatView` which you can embed into your Activity or Fragment. It allows you to use InAppChat with your custom-made toolbar, message input and whatever you wish to have in the chat screen. To customize `InAppChatView` see [chat style](#chat-style) section. Although you have full control over the chat screen content, there are mandatory setup steps you have to follow:
 
-1. Add `InAppChatView` into your layout.
+1. Add the `InAppChatView` into your layout.
 ```xml
 <androidx.constraintlayout.widget.ConstraintLayout>
   ...
@@ -719,11 +796,11 @@ Starting from [4.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/rel
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
 2. Inject Activity/Fragment's `Lifecycle` into `InAppChatView`.
-> ### Notice:
-> - To get Activity's Lifecycle call `getLifecycle()`
-> - To get Fragment's Lifecycle call `getViewLifecycleOwner().getLifecycle()`
-3. In order to support [multiple chat threads](#multiple-chat-threads) feature, you have to implement `InAppChatView.EventsListener` interface where you will obtain multiple useful callbacks, except another `void onChatViewChanged(InAppChatWidgetView widgetView)` one important for handling InAppChat internal navigation.
-4. (Optional) Handle InAppChat's errors on your own by implementing `InAppChatView.ErrorsHandler` interface. `InAppChatView` exposes its default error handler by calling `inAppChatView.getDefaultErrorsHandler()`.
+> ### Note:
+> - To get Activity's Lifecycle, call `getLifecycle()`
+> - To get Fragment's Lifecycle, call `getViewLifecycleOwner().getLifecycle()`
+3. To support [multiple chat threads](#multiple-chat-threads) feature, implement the `InAppChatView.EventsListener` interface where you will obtain multiple useful callbacks except another `void onChatViewChanged(LivechatWidgetView widgetView)`, important for handling the InAppChat internal navigation. You can use `DefaultInAppChatViewEventsListener` to override only necessary methods.
+4. (Optional) Handle InAppChat's errors on your own by implementing the `InAppChatView.ErrorsHandler` interface. The `InAppChatView` exposes its default error handler by calling `inAppChatView.getDefaultErrorsHandler()`.
 
 ```kotlin
 class MainActivity: AppCompatActivity() {
@@ -734,81 +811,125 @@ class MainActivity: AppCompatActivity() {
     val inAppChatView: InAppChatView = findViewById(R.id.inAppChatView)
     inAppChatView.init(lifecycle)
 
-    //2. Set InAppChatView.EventsListener to handle multithread internal navigation
+    //2. Sets InAppChatView.EventsListener to handle multithread internal navigation
     inAppChatView.eventsListener = object : InAppChatView.EventsListener {
-      override fun onChatLoaded(controlsEnabled: Boolean) {
-        //Chat was loaded, if controlsEnabled = true there was no error
+
+      override fun onChatLoadingFinished(result: LivechatWidgetResult<Unit>) {
+          //Chat has been loaded and connection established.
       }
 
-      override fun onChatDisconnected() {
-        //Chat was disconnected, blank page is loaded.
+      override fun onChatConnectionPaused(result: LivechatWidgetResult<Unit>) {
+          //Chat connection has been paused.
+      }
+
+      override fun onChatConnectionResumed(result: LivechatWidgetResult<Unit>) {
+          //Chat connection has been resumed.
+      }
+
+      override fun onChatMessageSent(result: LivechatWidgetResult<String?>) {
+          //Called when chat message is sent.
+      }
+
+      override fun onChatDraftSent(result: LivechatWidgetResult<String?>) {
+          //Called when chat draft message is sent.
+      }
+
+      override fun onChatContextualDataSent(result: LivechatWidgetResult<String?>) {
+          //Called when chat contextual data are sent.
+      }
+
+      override fun onChatThreadsReceived(result: LivechatWidgetResult<LivechatWidgetThreads>) {
+          //Called when chat threads were requested.
+      }
+
+      override fun onChatActiveThreadReceived(result: LivechatWidgetResult<LivechatWidgetThread?>) {
+          //Called when chat active thread was requested.
+          //Success result can contains null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
+      }
+
+      override fun onChatThreadShown(result: LivechatWidgetResult<LivechatWidgetThread>) {
+          //Called when chat thread is shown.
+      }
+
+      override fun onChatThreadListShown(result: LivechatWidgetResult<Unit>) {
+          //Called when chat thread list is shown.
+      }
+
+      override fun onChatLanguageChanged(result: LivechatWidgetResult<String?>) {
+          //Called when chat language has been changed.
+      }
+
+      override fun onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>) {
+          //Called when chat theme has been changed.
       }
 
       override fun onChatControlsVisibilityChanged(isVisible: Boolean) {
-        //Handle chat controls visibility change, you can show/hide input based on isVisible value
+          //Chat controls visibility has changed.
       }
 
-      override fun onAttachmentPreviewOpened(url: String?, type: String?, caption: String?) {
-        //Handle attachment preview
-      }
-
-      override fun onChatViewChanged(widgetView: InAppChatWidgetView) {
-        //Handle navigation in multithread livechat widget
-        when (widgetView) {
-          InAppChatWidgetView.LOADING,
-          InAppChatWidgetView.THREAD_LIST,
-          InAppChatWidgetView.SINGLE_MODE_THREAD -> {
-            //no need to handle internal navigation
+      override fun onChatViewChanged(widgetView: LivechatWidgetView) {
+          //Chat view has changed.
+          //Handles navigation in multithread livechat widget
+          when (widgetView) {
+              LivechatWidgetView.LOADING,
+              LivechatWidgetView.THREAD_LIST,
+              LivechatWidgetView.SINGLE_MODE_THREAD -> {
+                  //no need to handle internal navigation
+              }
+              LivechatWidgetView.LOADING_THREAD,
+              LivechatWidgetView.THREAD,
+              LivechatWidgetView.CLOSED_THREAD -> {
+                  //to navigate back to THREAD_LIST, use inAppChatView.showThreadList();
+              }
           }
-          InAppChatWidgetView.LOADING_THREAD,
-          InAppChatWidgetView.THREAD,
-          InAppChatWidgetView.CLOSED_THREAD -> {
-            //to navigate back to THREAD_LIST use inAppChatView.showThreadList();
+          //Handles message input in multithread livechat widget
+          when (widgetView) {
+              LivechatWidgetView.LOADING,
+              LivechatWidgetView.THREAD_LIST,
+              LivechatWidgetView.LOADING_THREAD,
+              LivechatWidgetView.CLOSED_THREAD -> {
+                  //it is prohibited to send messages
+              }
+              LivechatWidgetView.SINGLE_MODE_THREAD,
+              LivechatWidgetView.THREAD -> {
+                  //you can send messages
+              }
           }
-        }
-        //Handle message input in multithread livechat widget
-        when (widgetView) {
-          InAppChatWidgetView.LOADING,
-          InAppChatWidgetView.THREAD_LIST,
-          InAppChatWidgetView.LOADING_THREAD,
-          InAppChatWidgetView.CLOSED_THREAD -> {
-            //it is prohibited to send messages
-          }
-          InAppChatWidgetView.SINGLE_MODE_THREAD,
-          InAppChatWidgetView.THREAD -> {
-            //you can send messages
-          }
-        }
       }
 
       override fun onChatWidgetInfoUpdated(widgetInfo: WidgetInfo) {
-        //Useful livechat widget information
+          //Chat [WidgetInfo] has been updated.
       }
 
-      override fun onChatWidgetThemeChanged(widgetThemeName: String) {
-          //Applied widget theme name
-      }
-        
       override fun onChatRawMessageReceived(rawMessage: String) {
-          //You can use raw message for further processing on your side
+          //Chat message has been received.
       }
+
+      override fun onChatAttachmentPreviewOpened(
+          url: String?,
+          type: String?,
+          caption: String?
+      ) {
+          //Called when attachment from chat has been interacted.
+      }
+      
     }
 
-    //3. Set InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
+    //3. Sets InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
     inAppChatView.errorsHandler = object : InAppChatView.ErrorsHandler {
       override fun handlerError(error: String) {
-        //Your custom handling of general error or use default handler
-        inAppChatView.defaultErrorsHandler.handlerError(error)
+        //Your custom handling of general error or use a default handler
+        inAppChatView.defaultErrorsHandler.handlerError(error);
       }
 
       override fun handlerWidgetError(error: String) {
         //Your custom handling of Livechat widget error or use default handler
-        inAppChatView.defaultErrorsHandler.handlerWidgetError(error)
+        inAppChatView.defaultErrorsHandler.handlerWidgetError(error);
       }
 
       override fun handlerNoInternetConnectionError(hasConnection: Boolean) {
         //Your custom handling of missing network connection error or use default handler
-        inAppChatView.defaultErrorsHandler.handlerNoInternetConnectionError(hasConnection)
+        inAppChatView.defaultErrorsHandler.handlerNoInternetConnectionError(hasConnection);
       }
 
     }
@@ -835,72 +956,119 @@ public class MainActivity extends AppCompatActivity {
       inAppChatView.setEventsListener(new InAppChatView.EventsListener() {
 
         @Override
-        public void onChatLoaded(boolean controlsEnabled) {
-          //Chat was loaded, if controlsEnabled = true there was no error
+        public void onChatLoadingFinished(@NonNull LivechatWidgetResult<Unit> result) {
+            //Called once chat has been loaded and connection established. 
         }
 
         @Override
-        public void onChatDisconnected() {
-            //Chat was disconnected, blank page is loaded.
+        public void onChatConnectionPaused(@NonNull LivechatWidgetResult<Unit> result) {
+            //Chat connection has been paused.
+        }
+
+        @Override
+        public void onChatConnectionResumed(@NonNull LivechatWidgetResult<Unit> result) {
+            //Chat connection has been resumed.
+        }
+
+        @Override
+        public void onChatMessageSent(@NonNull LivechatWidgetResult<String> result) {
+            //Called when chat message is sent.
+        }
+
+        @Override
+        public void onChatDraftSent(@NonNull LivechatWidgetResult<String> result) {
+            //Called when chat draft message is sent.
+        }
+
+        @Override
+        public void onChatContextualDataSent(@NonNull LivechatWidgetResult<String> result) {
+            //Called when chat contextual data are sent.
+        }
+
+        @Override
+        public void onChatThreadsReceived(@NonNull LivechatWidgetResult<LivechatWidgetThreads> result) {
+            //Called when chat threads were requested.
+        }
+
+        @Override
+        public void onChatActiveThreadReceived(@NonNull LivechatWidgetResult<LivechatWidgetThread> result) {
+            //Called when chat active thread was requested.
+            //Success result can contain null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
+        }
+
+        @Override
+        public void onChatThreadShown(@NonNull LivechatWidgetResult<LivechatWidgetThread> result) {
+            //Called when chat thread is shown.
+        }
+
+        @Override
+        public void onChatThreadListShown(@NonNull LivechatWidgetResult<Unit> result) {
+            //Called when chat thread list is shown.
+        }
+
+        @Override public void onChatLanguageChanged(@NonNull LivechatWidgetResult<String> result) {
+            //Called when chat language has been changed.
+        }
+
+        @Override
+        public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
+            //Called when chat theme has been changed.
         }
 
         @Override
         public void onChatControlsVisibilityChanged(boolean isVisible) {
-          //Handle chat controls visibility change, you can show/hide input based on isVisible value
+            //Chat controls visibility has changed.
         }
 
         @Override
-        public void onAttachmentPreviewOpened(@Nullable String url, @Nullable String type, @Nullable String caption) {
-          //Handle attachment preview
-        }
-
-        @Override
-        public void onChatViewChanged(@NonNull InAppChatWidgetView widgetView) {
-          //Handle navigation in multithread livechat widget
-          switch (widgetView) {
-            case LOADING:
-            case THREAD_LIST:
-            case SINGLE_MODE_THREAD:
-              //no need to handle internal navigation
-              break;
-            case LOADING_THREAD:
-            case THREAD:
-            case CLOSED_THREAD:
-              //to navigate back to THREAD_LIST use inAppChatView.showThreadList();
-              break;
-          }
-          //Handle message input in multithread livechat widget
-          switch (widgetView) {
-            case LOADING:
-            case THREAD_LIST:
-            case LOADING_THREAD:
-            case CLOSED_THREAD:
-              //it is prohibited to send messages
-              break;
-            case SINGLE_MODE_THREAD:
-            case THREAD:
-              //you can send messages
-              break;
-          }
+        public void onChatViewChanged(@NonNull LivechatWidgetView widgetView) {
+            //Chat view has changed.
+            //Handles navigation in multithread livechat widget
+            switch (widgetView) {
+                case LOADING:
+                case THREAD_LIST:
+                case SINGLE_MODE_THREAD:
+                    //no need to handle internal navigation
+                    break;
+                case LOADING_THREAD:
+                case THREAD:
+                case CLOSED_THREAD:
+                    //to navigate back to THREAD_LIST use inAppChatView.showThreadList();
+                    break;
+            }
+            //Handles message input in multithread livechat widget
+            switch (widgetView) {
+                case LOADING:
+                case THREAD_LIST:
+                case LOADING_THREAD:
+                case CLOSED_THREAD:
+                    //it is prohibited to send messages
+                    break;
+                case SINGLE_MODE_THREAD:
+                case THREAD:
+                    //you can send messages
+                    break;
+            }
         }
 
         @Override
         public void onChatWidgetInfoUpdated(@NonNull WidgetInfo widgetInfo) {
-          //Useful livechat widget information
-        }
-
-        @Override
-        public void onChatWidgetThemeChanged(@NonNull String widgetThemeName) {
-            //Applied widget theme name
+            //Chat [WidgetInfo] has been updated.
         }
 
         @Override
         public void onChatRawMessageReceived(@NonNull String rawMessage) {
-            //You can use raw message for further processing on your side
+            //Chat message has been received.
         }
+
+        @Override
+        public void onChatAttachmentPreviewOpened(@Nullable String url, @Nullable String type, @Nullable String caption) {
+            //Called when attachment from chat has been interacted.
+        }
+        
       });
 
-      //3. Set InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
+      //3. Sets your own InAppChatView.ErrorsHandler to handle InAppChatView errors
       inAppChatView.setErrorsHandler(new InAppChatView.ErrorsHandler() {
         @Override
         public void handlerError(@NonNull String error) {
@@ -930,30 +1098,31 @@ public class MainActivity extends AppCompatActivity {
 
 ### InAppChatView public functions
 
-`InAppChatView` provides you options to set language, create message with attachment, send message draft, send contextual data, execute internal chat navigation in case you use multiple chat threads and much more.
+The `InAppChatView` provides you with options to set a language, create a message with an attachment, send a message draft, send contextual data, execute internal chat navigation in case you use multiple chat threads and much more.
 
 ```kotlin
 class InAppChatView {
 
     /**
-     * Returns true if chat is synchronized and multithread feature is enabled, otherwise returns false
+     * Returns true if a chat is synchronized and multithread feature is enabled; otherwise returns false
      */
     val isMultiThread: Boolean
     
     /**
-     * [InAppChatView] event listener allows you to listen to Livechat widget events.
+     * [InAppChatView] event listener to listen to Livechat widget events.
      */
     var eventsListener: EventsListener?
 
     /**
-     * Allows you to set custom [InAppChatView.ErrorsHandler] handler to process [InAppChatView] errors on your own.
+     * Sets a custom [InAppChatView.ErrorsHandler] handler to process [InAppChatView] errors on your own.
      */
     var errorsHandler: ErrorsHandler
     val defaultErrorsHandler: ErrorsHandler
-    
+
     /**
      * Initialize [InAppChatView] with enclosing android component [Lifecycle].
      *
+     * Loads chat and establish connection to be able to receive real time updates - new messages.
      * Chat connection is established and stopped based on provided [Lifecycle].
      * Chat connection is active only when [Lifecycle.State] is at least [Lifecycle.State.STARTED].
      *
@@ -962,20 +1131,23 @@ class InAppChatView {
     fun init(lifecycle: Lifecycle)
 
     /**
-     * Load chat. Use it to re-establish chat connection when you previously called [stopConnection].
+     * Pauses chat connection.
      *
-     * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
-     * Chat connection is active only when [Lifecycle.State] is at least [Lifecycle.State.STARTED].
+     * It is not needed to use it in most cases as chat connection is established and paused based on [Lifecycle] provided in [init].
+     * Chat connection is paused when [Lifecycle.State] is below [Lifecycle.State.STARTED].
      *
      * By chat connection you can control push notifications.
-     * Push notifications are suppressed while the chat is loaded.
+     * Push notifications are active only when chat connection is not active.
      *
-     * To detect if chat is loaded use [isChatLoaded] or [EventsListener.onChatLoaded] event from [EventsListener].
+     * Can be used to enable chat's push notifications when [InAppChatView] is not visible.
+     * Use [resumeChatConnection] to reestablish chat connection.
+     *
+     * To detect if chat connection is paused use [EventsListener.onChatConnectionPaused] event from [EventsListener].
      */
-    fun restartConnection()
+    fun pauseChatConnection()
 
     /**
-     * Load blank page, chat connection is stopped.
+     * Stops chat connection.
      *
      * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
      * Chat connection is stopped when [Lifecycle.State] is below [Lifecycle.State.STARTED].
@@ -986,15 +1158,57 @@ class InAppChatView {
      * Can be used to enable chat's push notifications when [InAppChatView] is not visible.
      * Use [restartConnection] to reestablish chat connection.
      *
-     * To detect if chat connection is stopped use [isChatLoaded] or [EventsListener.onChatDisconnected] event from [EventsListener].
+     * To detect if chat connection is stopped use [EventsListener.onChatDisconnected] event from [EventsListener].
      */
+    @Deprecated("Use pauseChatConnection() instead")
     fun stopConnection()
 
     /**
-     * Set the language of the Livechat Widget
+     * Use it to resume chat connection when you previously called [pauseChatConnection].
+     *
+     * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
+     * Chat connection is active only when [Lifecycle.State] is at least [Lifecycle.State.STARTED].
+     *
+     * By chat connection you can control push notifications.
+     * Push notifications are suppressed while the chat connection is active.
+     *
+     * To detect if chat connection was resumed use [EventsListener.onChatConnectionResumed] event from [EventsListener].
+     */
+    fun resumeChatConnection()
+
+    /**
+     * Use it to re-establish chat connection when you previously called [stopConnection].
+     *
+     * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
+     * Chat connection is active only when [Lifecycle.State] is at least [Lifecycle.State.STARTED].
+     *
+     * By chat connection you can control push notifications.
+     * Push notifications are suppressed while the chat connection is active.
+     *
+     * To detect if chat connection was re-established use [EventsListener.onChatReconnected] event from [EventsListener].
+     */
+    @Deprecated("Use resumeChatConnection() instead")
+    fun restartConnection()
+
+    /**
+     * Sets the language of a Livechat Widget
      * @param locale locale's language is used by Livechat Widget and native parts
      */
+    @Deprecated("Use setLanguage(LivechatWidgetLanguage) instead",)
     fun setLanguage(locale: Locale)
+
+    /**
+     * Set InAppChat language
+     * @param language language is used by Livechat Widget and InAppChat native parts
+     */
+    fun setLanguage(language: LivechatWidgetLanguage)
+
+    /**
+     * Returns current in-app chat language
+     *
+     * @return current in-app chat language or default LivechatWidgetLanguage.ENGLISH
+     */
+    fun getLanguage(): LivechatWidgetLanguage
 
     /**
      * Set contextual data of the Livechat Widget.
@@ -1008,14 +1222,14 @@ class InAppChatView {
      * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
      * @see [InAppChatView.EventsListener.onChatLoaded] to detect if chat is loaded
      */
-    @Deprecated("Use sendContextualData(data: String, flag: MultithreadStrategy) instead")
+    @Deprecated("Use sendContextualData(data: String, strategy: MultithreadStrategy) instead")
     fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
 
     /**
      * Set contextual data of the Livechat Widget.
      *
      * If the function is called when the chat is loaded,
-     * data will be sent immediately, otherwise data will be sent to the chat once it is loaded.
+     * data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
      *
      * Every function invocation will overwrite the previous contextual data.
      *
@@ -1023,12 +1237,7 @@ class InAppChatView {
      * @param flag multithread strategy [MultithreadStrategy]
      * @see [InAppChatView.EventsListener.onChatLoaded] to detect if chat is loaded
      */
-    fun sendContextualData(data: String, flag: MultithreadStrategy)
-
-    /**
-     * Navigates Livechat widget from thread detail back to thread's list destination in multithread widget. It does nothing if widget is not multithread.
-     */
-    fun showThreadList()
+    fun sendContextualData(data: String, strategy: MultithreadStrategy)
 
     /**
      * Sends draft message to be show in chat to peer's chat.
@@ -1037,9 +1246,9 @@ class InAppChatView {
     fun sendChatMessageDraft(draft: String)
 
     /**
-     * Sends message to the chat with optional [InAppChatMobileAttachment].
+     * Sends a message to the chat with optional [InAppChatMobileAttachment].
      * @param message message to be send
-     * @param attachment to create attachment use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64 and filename
+     * @param attachment to create an attachment, use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64, and filename
      */
     fun sendChatMessage(message: String?, attachment: InAppChatMobileAttachment? = null)
 
@@ -1054,6 +1263,41 @@ class InAppChatView {
      * @param widgetThemeName unique theme name, empty or blank value is ignored
      */
     fun setWidgetTheme(widgetThemeName: String)
+
+    /**
+     * Get current livechat widget theme.
+     *
+     * @return applied theme name of livechat widget
+     */
+    fun getWidgetTheme(): String?
+
+    /**
+     * Requests current threads from livechat widget.
+     *
+     * You can observe result by [InAppChatView.EventsListener.onChatThreadsReceived] event.
+     */
+    fun getThreads()
+
+    /**
+     * Requests shown thread - active from livechat widget.
+     *
+     * You can observe result by [InAppChatView.EventsListener.onChatActiveThreadReceived] event.
+     */
+    fun getActiveThread()
+
+    /**
+     * Navigates livechat widget to thread specified by provided [threadId].
+     *
+     * You can observe result by [InAppChatView.EventsListener.onChatThreadShown] event.
+     *
+     * @param threadId thread to be shown
+     */
+    fun showThread(threadId: String)
+
+    /**
+     * Navigates livechat widget from [LivechatWidgetView.THREAD] back to [LivechatWidgetView.THREAD_LIST] destination in multithread widget. It does nothing if widget is not multithread.
+     */
+    fun showThreadList()
 }
 ```
 
@@ -1064,16 +1308,18 @@ class InAppChatView {
 public class InAppChatView {
     
     public void init(@NotNull Lifecycle lifecycle);
-    public void restartConnection();
-    public void stopConnection();
-    public void setLanguage(@NotNull Locale locale);
+    @Deprecated public void restartConnection();
+    public void resumeChatConnection();
+    @Deprecated public void stopConnection();
+    public void pauseChatConnection();
+    @Deprecated public void setLanguage(@NotNull Locale locale);
+    public void setLanguage(@NotNull LivechatWidgetLanguage language);
+    @NotNull public LivechatWidgetLanguage getLanguage();
     @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
     public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
-    public void showThreadList();
     public void sendChatMessageDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
     public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
-    public boolean isChatLoaded();
     public boolean isMultiThread();
     public void setEventListener(@Nullable InAppChatView.EventListener eventListener);
     @Nullable public InAppChatView.EventListener getEventListener();
@@ -1081,6 +1327,11 @@ public class InAppChatView {
     @NotNull public InAppChatView.ErrorsHandler getErrorsHandler();
     @NotNull public InAppChatView.ErrorsHandler getDefaultErrorsHandler();
     public void setWidgetTheme(@NotNull String widgetThemeName);
+    public @Nullable String getWidgetTheme();
+    public void getThreads();
+    public void getActiveThread();
+    public void showThread(@NotNull String threadId);
+    public void showThreadList();
 }
 ```
 
@@ -1150,7 +1401,7 @@ InAppChat.getInstance(context).setTheme(
 
 ### Toolbar style
 
-Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` support same toolbar style attributes. See also [list of supported attributes](#textAppearance-attributes) for 
+Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` support same toolbar style attributes. See also a [list of supported attributes](#textappearance-attributes) for 
 `TextAppearance`.
 
 ```xml
@@ -1173,13 +1424,12 @@ Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` su
 </style>
 ```
 
-> ### Notice:
-> `ibChatTitleTextColor` value has precedent over `ibChatTitleTextAppearance`'s `textColor` attribute value. Same applies to `ibChatSubtitleTextColor` and `ibChatSubtitleTextAppearance`.
-
+> ### Note:
+> `ibChatTitleTextColor` value takes precedence over `ibChatTitleTextAppearance`'s `textColor` attribute value. Same applies to `ibChatSubtitleTextColor` and `ibChatSubtitleTextAppearance`.
 
 ### Chat style
 
-Theme attribute `ibChatStyle` supports following chat style attributes. See also [list of supported attributes](#textAppearance-attributes) for `TextAppearance`.
+Theme attribute `ibChatStyle` supports the following chat style attributes. See also a [list of supported attributes](#textappearance-attributes) for `TextAppearance`.
 
 ```xml
 <style name="InAppChat.Demo.Chat" parent="Demo">
@@ -1192,13 +1442,12 @@ Theme attribute `ibChatStyle` supports following chat style attributes. See also
 </style>
 ```
 
-> ### Notice:
-> `ibChatNetworkConnectionErrorTextColor` value has precedent over `ibChatNetworkConnectionErrorTextAppearance`'s `textColor` attribute value.
-
+> ### Note:
+> `ibChatNetworkConnectionErrorTextColor` value takes precedence over `ibChatNetworkConnectionErrorTextAppearance`'s `textColor` attribute value.
 
 ### Chat input style
 
-Theme attribute `ibChatInputStyle` supports following chat input style attributes. See also [list of supported attributes](#textAppearance-attributes) for `TextAppearance`.
+Theme attribute `ibChatInputStyle` supports the following chat input style attributes. See also a [list of supported attributes](#textappearance-attributes) for `TextAppearance`.
 
 ```xml
 <style name="InAppChat.Demo.Input" parent="Demo">
@@ -1221,8 +1470,8 @@ Theme attribute `ibChatInputStyle` supports following chat input style attribute
 </style>
 ```
 
-> ### Notice:
-> `ibChatInputTextColor` value has precedent over `ibChatInputTextAppearance`'s `textColor` attribute value. `ibChatInputAttachmentIconTint` and `ibChatInputSendIconTint` support [color state list](https://developer.android.com/guide/topics/resources/color-list-resource) resource type.
+> ### Note:
+> `ibChatInputTextColor` value takes precedense over `ibChatInputTextAppearance`'s `textColor` attribute value. `ibChatInputAttachmentIconTint` and `ibChatInputSendIconTint` support [color state list](https://developer.android.com/guide/topics/resources/color-list-resource) resource type.
 
 ### TextAppearance attributes
 
@@ -1249,7 +1498,7 @@ List of supported attributes for `TextAppearance`:
 <details><summary><b>Quick migration to new <a href="https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/4.0.0">4.0.0</a> customization approach</b></summary>
 <p>
 
-If you want to preserve current color setup and migrate to new customization approach follow the section.
+If you want to preserve the current color setup and migrate to a new customization approach, follow the section.
 
 Deprecated approach:
 ```xml
@@ -1274,7 +1523,7 @@ Deprecated approach:
 </resources>
 ```
 
-is equals to new approach
+is equals to a new approach
 
 ```xml
 <resources>
@@ -1300,7 +1549,7 @@ is equals to new approach
 <details><summary><b>Customization approach before version <a href="https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/4.0.0">4.0.0</a></b></summary>
 <p>
 
-Certain attributes of built-in chat view are customizable through resources.
+Certain attributes of a built-in chat view are customizable through resources.
 
 ### Title
 
@@ -1314,7 +1563,7 @@ You can supply your custom title for chat activity via `ib_chat_view_title` stri
 
 ### Theme
 
-You can define your own custom theme for the chat view in `styles.xml` and change action bar / toolbar and notification bar colors, `colorPrimary` and `colorPrimaryDark` respectively. Use `IB_AppTheme.Chat` name for this chat view theme and `IB_AppTheme.ChatAttach` name for chat attachments preview theme.
+You can define your own custom theme for the chat view in `styles.xml` and change action bar/toolbar and notification bar colors, `colorPrimary` and `colorPrimaryDark` respectively. Use `IB_AppTheme.Chat` name for a chat view theme and `IB_AppTheme.ChatAttach` name for a chat attachments preview theme.
 
 
 ```xml
@@ -1364,12 +1613,6 @@ InAppChat.getInstance(context).setWidgetTheme("myThemeName");
 </p>
 </details>
 
-## Dark Mode - (Deprecated)
-
-The correct way to deal with dark and light mode is to set [Android theme](#android-theme) together with [Livechat widget theme](#livechat-widget-theme) in run-time, as explained in previous section.
-This means, you are responsible for checking the current system mode, and apply the desired themes. The old way of dealing with dark mode is now deprecated, and its use is not recommended at all.
-It will be removed in a future release.
-
 # Customize notifications
 
 Set title and message body in in-app chat notifications and override default values.
@@ -1392,12 +1635,13 @@ InAppChat.getInstance(context).setChatPushBody("Custom chat push body");
 </p>
 </details>
 
-## Handle notification taps
+# Handle notification taps
 
-Mobile Messaging SDK triggers [`NOTIFICATION_TAPPED`](#events) event when user taps on chat message notification. 
-Note that chat messages may be recognized by `Message.isChatMessage()` attribute:
+Mobile Messaging SDK triggers the [`NOTIFICATION_TAPPED`](#events) event when a user taps on a chat message notification.
+Note that chat messages may be recognized by the `Message.isChatMessage()` attribute:
 
-You can register broadcast receiver for this event and process corresponding message:
+You can register broadcast receiver for this event and process the corresponding message:
+
 ```kotlin
 val tapReceiver = object: BroadcastReceiver() {
     override fun onReceive(context:Context, intent: Intent) {
@@ -1430,9 +1674,9 @@ LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, new Int
 </p>
 </details>
 
-### Tap behavior
+## Tap behavior
 
-The default behavior of Mobile Messaging SDK is to open default launcher activity when user taps on chat message notification. But you can also specify your own activity stack to use:
+The default behavior of the Mobile Messaging SDK is to open a default launcher activity when a user taps on a chat message notification. You can also specify your own activity stack to use:
 
 ```kotlin
 InAppChat.getInstance(context).setActivitiesToStartOnMessageTap(FirstActivity::class.java, SecondActivity::class.java)
@@ -1447,7 +1691,7 @@ InAppChat.getInstance(context).setActivitiesToStartOnMessageTap(FirstActivity.cl
 </p>
 </details>
 
-In this case library will create a stack of activities in the order specified in method call: `SecondActivity` will be on the top and then `FirstActivity`. Each activity will receive an intent with `Message` inside:
+In this case, the library will create a stack of activities in the order specified in the method call: `SecondActivity` will be on the top and then `FirstActivity`. Each activity will receive an intent with a `Message` inside:
 
 ```kotlin
 val message: Message = Message.createFrom(intent)
@@ -1497,8 +1741,7 @@ receive with intents in broadcast receivers:
 | [`CHAT_VIEW_CHANGED`](#chat_view_changed) | InAppChat view name | Triggered when view in InAppChat is changed. |
 | [`IN_APP_CHAT_AVAILABILITY_UPDATED`](#chat_availability_updated) | Boolean telling if chat is available | Triggered when chat availability is updated.|
 
-
-You will need to register receiver for each event of interest. In your receiver you will be able to process parameters according to the table above, for example:
+You will need to register a receiver for each event of interest. In your receiver, you will be able to process parameters according to the table above, for example:
 
 ```kotlin
 private val eventReceiver = object: BroadcastReceiver() {
@@ -1560,7 +1803,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.chat.CHAT_VIEW_CHANGE
 ```kotlin
 override fun onReceive(context: Context, intent: Intent) {
     val view = intent.getStringExtra(BroadcastParameter.EXTRA_CHAT_VIEW)
-    val inAppChatWidgetView = InAppChatWidgetView.valueOf(view)
+    val livechatWidgetView = LivechatWidgetView.valueOf(view)
 }
 ```
 <details><summary>expand to see Java code</summary>
@@ -1570,7 +1813,7 @@ override fun onReceive(context: Context, intent: Intent) {
 @Override
 public void onReceive(Context context, Intent intent) {
     String view = intent.getStringExtra(BroadcastParameter.EXTRA_CHAT_VIEW);
-    InAppChatWidgetView inAppChatWidgetView = InAppChatWidgetView.valueOf(view);
+    LivechatWidgetView livechatWidgetView = LivechatWidgetView.valueOf(view);
 }
 ```
 
@@ -1608,63 +1851,27 @@ public void onReceive(Context context, Intent intent) {
 
 ## Sending
 
-Starting from [1.0.3 SDK version](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/1.0.3), we've added sending attachments feature.
-In order to be able to capture photo and video you will need to declare uses-permission in `Manifest.xml`. Add CAMERA and WRITE_EXTERNAL_STORAGE permission inside <manifest> tag.
-```
-<manifest ...>
-...
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-...
-```
+Version [1.0.3 SDK version](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/1.0.3) onwards adds a feature to send and preview attachments. In order to capture a photo and a video In-app chat SDK declares [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA) permission in `Manifest.xml`.
 
-> ### Notice:
-> Starting from Android 13, new granular permissions were introduced: READ_MEDIA_AUDIO, READ_MEDIA_IMAGES and READ_MEDIA_VIDEO, so they must be added inside <manifest> tag:
->```
-><manifest ...>
->...
->   <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
->   <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
->   <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
->...
->```
-
-> ### Notice:
-> Add `requestLegacyExternalStorage="true"` to `AndroidManifest.xml` to prevent issues with capturing attachments from camera for Android 10+ devices.
->```
-><manifest ... >
->  <application android:requestLegacyExternalStorage="true" ... >
->    ...
->  </application>
-></manifest>
->```
-
-> ### Notice:
-> Images captured from camera saved to `/Pictures/<Your app name>/InAppChat` folder and
-> 1. If size is more than 5MB, image quality will be set to 80%
-> 2. If size is more than 10MB image also will be scaled down in 2 times.
+> ### Note:
+> Media files captured from the camera are saved to the `/DCIM/Infobip` folder. Image files are scaled down to decrease the file size to match the attachment size limit 10MB.
 
 ## Supported types
 
-| Media type | File size | File format |
-| --- | --- | --- |
-|image|10MB|JPG, JPEG, PNG|
-|video|10MB|MP4|
+| Media type | File size limit | File format                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+|------------|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| image      | 10MB            | jpeg, bmp, gi, svg+xml, png, tiff                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| video      | 10MB            | x-msvideo, mpeg, quicktime, mp4                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| audio      | 10MB            | aac, mp3, amr, AMR, mpeg, ogg, x-wav                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| others     | 10MB            | xml, x-directory, javacript, x-wav, vnd.ms-excel, text/plain, vnd.oasis.opendocument.spreadsheet, vnd.oasis.opendocument.graphics, x-gzip, octet-stream, pdf, msword, json, rtg, text/html, vnd.oasis.opendocument.text, vnd.oasis.opendocument.presentation, zip, vnd.openxmlformats-officedocument.wordprocessingml.document, vnd.openxmlformats-officedocument.presentationml.presentation, vnd.openxmlformats-officedocument.spreadsheetml.sheet |
 
 ## Preview
 
-Starting from [1.0.3 SDK version](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/1.0.3), we added attachments preview feature.
-In order to be able to save attachment you will need to declare uses-permission in `Manifest.xml`. Add WRITE_EXTERNAL_STORAGE permission inside <manifest> tag if it's not added on previous step.
-```
-<manifest ...>
-...
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-...
-```
+Version [1.0.3](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/1.0.3) onwards introduces a new feature, attachments preview. In order to save an attachment In-app chat SDK declares [`WRITE_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#WRITE_EXTERNAL_STORAGE) permission in `Manifest.xml`.
 
 # Unread chat push messages counter
 
-Starting from version 5.3.0, new API is available to get and reset current unread chat push messages counter. The counter increments each time the application receives chat push message (this usually happens when chat screen is inactive or the application is in background/terminated state). In order to get current counter value use following API:
+Version [5.3.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/5.3.0) onwards includes a new API to get and reset current unread chat push messages counter. The counter increments each time the application receives a chat push message. This usually happens when a chat screen is inactive or the application is in the background/terminated state. To get a current counter value use the following API.
 ```kotlin
 val messageCounter = InAppChat.getInstance(context).messageCounter
 // use the count the way that suits you
@@ -1680,7 +1887,7 @@ int unreadChatMessagesCount = InAppChat.getInstance(context).getMessageCounter()
 </p>
 </details>
 
-MobileMessaging SDK automatically resets the counter to 0 whenever user opens the chat screen. However, use the following API in case you need to manually reset the counter:
+The MobileMessaging SDK automatically resets the counter to 0 whenever a user opens the chat screen. However, use the following API in case you need to manually reset the counter.
 ```kotlin
 InAppChat.getInstance(context).resetMessageCounter()
 ```
@@ -1695,7 +1902,7 @@ InAppChat.getInstance(context).resetMessageCounter();
 </p>
 </details>
 
-You can setup broadcast receiver for `InAppChatEvent.UNREAD_MESSAGES_COUNTER_UPDATED`, with an extra broadcast parameter `BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT` of int value, in order to get updates of the counter in runtime, for example:
+You can set up a broadcast receiver for `InAppChatEvent.UNREAD_MESSAGES_COUNTER_UPDATED` with an extra broadcast parameter `BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT` of `int` value, in order to get updates about the counter in runtime, for example:
 ```xml
 <receiver android:name=".UnreadMessagesCounterReceiver" android:exported="false">
     <intent-filter>
@@ -1725,11 +1932,21 @@ public void onReceive(Context context, Intent intent) {
 </details>
 
 #  Changing localization
-The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using system locale setting, but can be easily changed providing your locale string with the following formats: "es_ES", "es-ES", "es"
+Predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompts) by default are localized in English, but can be changed by selecting a supported language listed in `LivechatWidgetLanguage` enumerator.
+
+```kotlin
+InAppChat.getInstance(context).setLanguage(LivechatWidgetLanguage.SPANISH)
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
-InAppChat.getInstance(context).setLanguage("es-ES");
+InAppChat.getInstance(context).setLanguage(LivechatWidgetLanguage.SPANISH);
 ```
+
+</p>
+</details>
 
 # Sending Contextual Data / Metadata
 It is possible to send contextual data / metadata to Infobip’s Conversations via the In-App chat SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent
@@ -1750,7 +1967,6 @@ In-app chat SDK function to send contextual data has two parameters:
 1. The mandatory data, sent as string, in a format of JavaScript objects and values (for guidance, it must be accepted by JSON.stringify())
 2. Mandatory multithread strategy enum `MultithreadStrategy` flag. Possible values ACTIVE, ALL or ALL_PLUS_NEW.
 
-
 Usage:
 
 ```java
@@ -1765,26 +1981,25 @@ chat.sendContextualData("{name: 'Robert'}", ACTIVE);
 > If you use [InAppChat as View](#display-an-in-app-chat-as-view) you must use `InAppChatView` [public function](#inappchatview-public-functions) to send contextual data.
 > If you use [InAppChat as Fragment](#display-an-in-app-chat-as-fragment) you must use `InAppChatFragment` [public function](#inappchatfragment-public-functions) to send contextual data.
 
-
 # Multiple chat threads
 
-Default LiveChat widget (name of the channel InAppChat uses in backend) works with single chat threads: one customer can only have one single open conversation. But the LiveChat widget could be enabled, in backend, to have multiple chat threads.
+A default LiveChat widget takes the name of a channel InAppChat uses in the backend and works with single chat threads: one customer can only have one conversation opened. You can customize this behavior and configure a LiveChat widget to allow for multiple chat threads.
 
 <center><img src="images/InAppChatMultithread.png" alt="Multithread setting" width="400"></center>
 
 When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multithreading-web-widget) above is enabled, the InAppChat UI will automatically offer in mobile:
 
-- A list (initially empty) of all the unsolved conversation threads the user has opened.
+- A list (initially empty) of all unsolved conversation threads the user has opened.
 - A button to "Start new chat" thread.
-- A navigation to each specific conversation thread, to open particular chat view tap on conversation thread in the list.
+- Navigation to each conversation thread a user can open with a tap.
 
 <center><img src="images/InAppChatThreadsList.png" alt="Threads list" height="400"></center>
 
-The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side. But there is something you may need to consider regarding navigation bar and the back button:
+The functionality for multiple chat threads works out of the box. There is no need for extra implementation on the mobile integrator side. But there is something you may need to consider regarding navigation bar and the back button:
 
-InAppChat, when multiple threads are in use, need to take control over the back button to allow a return to the threads list. In other words: InAppChat will handle internal back navigation logic.
-For this reason, if you show [InAppChat as fragment](#display-an-in-app-chat-as-fragment), it is mandatory to implement `InAppChatFragment.InAppChatActionBarProvider` in your UI component as shown in example below.
-If you show InAppChat as activity it is not required to implement `InAppChatFragment.InAppChatActionBarProvider`.
+InAppChat, when multiple threads are in use, needs to take control over the back button to allow for a return to the threads list. In other words, InAppChat will handle the internal back navigation logic.
+For this reason, if you show [InAppChat as a fragment](#display-an-in-app-chat-as-fragment), it is mandatory to implement `InAppChatFragment.InAppChatActionBarProvider` in your UI component, as shown in the example below.
+If you show InAppChat as an activity, ignore this setup.
 
 ```kotlin
 class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarProvider {
@@ -1839,25 +2054,26 @@ public class MainActivity extends AppCompatActivity implements InAppChatFragment
 
 # Authenticated chat
 
-It is possible to authenticate an user before accesing the InAppChat, given you have enabled this feature in the LiveChat widget.
+It is possible to authenticate a user before accesing InAppChat. To do so, you'll need to enable the following feature in a LiveChat widget.
 <center><img src="images/InAppChatJwt.png" alt="Livechat widget JWT authentication setup" width="400"></center>
 
-The authentication is accomplished by combining the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) method with a JWT (JSON Web Token). The token that needs to be generated by your end (see instructions [here](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers)).
+The authentication is accomplished by combining the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) method with a JWT(JSON Web Token). The token needs to be generated at your end. For more details, see the [instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers).
 
-The authentication will use a unique identifier for your user, that can be an email address, a phone number, or an external identifier. It is crucial for this identifier to be valid, and to match the identity defined in the `UserIdentity` you passed in Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) call - there will be an authentication error otherwise.
+Authentication will use a unique identifier for your user, such as an email address, a phone number, or an external identifier. It is crucial that the identifier is valid and matches the identity defined in the `UserIdentity` you've passed in the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) call. Otherwise, you'll end up with an authentication error.
 
-InAppChat contains `JwtProvider` interface to give InAppChat ability to authenticate. Implement the interface and pass the instance into InAppChat. `JwtProvider.provideJwt()` function can be 
-triggered multiple times during InAppChat lifetime, due to various events like screen orientation change, internet re-connection and others. If you can ensure JWT expiration time is more than 
-in-app chat lifetime, you can return cached token, otherwise <b>it is important to provide fresh new token for each invocation.</b>
+InAppChat contains a `JwtProvider` interface to give InAppChat ability to authenticate. Implement the interface and pass the instance into InAppChat. The `JwtProvider.provideJwt()` function can be
+triggered multiple times during the InAppChat's lifetime due to various events like screen orientation change, internet re-connection, etc. If you can ensure JWT expiration time is more than the
+InAppChat's lifetime, you can return a cached token. Otherwise, it is important to provide a <b>fresh new token for each invocation.</b>
+
 ```kotlin
 /*
-1 - The customer authenticate in your system, and you recognise his/her unique identifier
-2 - You call personalise with this unique identifier (and optionally, with other attributes such as first name, second name, etc)
-3 - Now you can display the chat as an authenticated user by doing the following:
+1 - A user authenticates in your system and you recognize their unique identifier.
+2 - You call the `personalize()` function, pass in the unique identifier, and optionally, other attributes, such as first name, second name, etc.
+3 - You can now display a chat as authenticated by doing the following:
 */
 
-InAppChat.getInstance(context).jwtProvider = InAppChat.JwtProvider {
-    //every invocation create and return fresh token
+InAppChat.getInstance(context).widgetJwtProvider = JwtProvider {
+    //every invocation creates and returns a fresh token
     "your JWT"
 }
 InAppChat.getInstance(context).inAppChatScreen().show()
@@ -1868,15 +2084,15 @@ InAppChat.getInstance(context).inAppChatScreen().show()
 
 ```java
 /*
-1 - The customer authenticate in your system, and you recognise his/her unique identifier
-2 - You call personalise with this unique identifier (and optionally, with other attributes such as first name, second name, etc)
-3 - Now you can display the chat as an authenticated user by doing the following:
+1 - A user authenticates in your system and you recognize their unique identifier.
+2 - Your call is personalized with the unique identifier, and optionally, with other attributes, such as first name, second name, etc.
+3 - You can now display a chat as authenticated by doing the following:
 */
 
-InAppChat.getInstance(context).setJwtProvider(new InAppChat.JwtProvider() {
+InAppChat.getInstance(context).setWidgetJwtProvider(new JwtProvider() {
     @Override
     public String provideJwt() {
-        //every invocation create and return fresh token
+        //every invocation creates and returns a fresh token
         return "your JWT";
     }
 });
@@ -1886,8 +2102,259 @@ InAppChat.getInstance(context).inAppChatScreen().show();
 </p>
 </details>
 
-InAppChat [demo application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application-guide) provided within the Mobile Messaging SDK offers a functional interface for
-testing the authentication use case (you just need to set your `WIDGET_ID` and `WIDGET_SECRET_KEY_JSON` values in `MainActivity.java` - `chat` flavour).
+An InAppChat [demo application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application-guide) provided within the Mobile Messaging SDK offers a functional interface for
+testing the authentication use case. For it to work, you need to set your `WIDGET_ID` and `WIDGET_SECRET_KEY_JSON` values in the `MainActivity.java` - `chat` flavour.
+
+# Livechat Widget API
+The In-app chat SDK provides `LivechatWidgetApi` interface with a comprehensive set of methods to interact with the Livechat widget. This API allows developers to perform various actions, such as
+managing the widget's state, sending messages, drafts or [contextual data](#sending-contextual-data--metadata). It enables seamless interaction with the Livechat Widget without the need to display
+the InAppChat in the UI, making it ideal for applications that require only background operations.
+
+To get Livechat Widget API follow:
+
+```kotlin
+val api: LivechatWidgetApi = InAppChat.getInstance(context).livechatWidgetApi
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+LivechatWidgetApi api = InAppChat.getInstance(context).getLivechatWidgetApi();
+```
+
+</p>
+</details>
+
+### LivechatWidgetApi public functions
+
+```kotlin
+/**
+ * The `LivechatWidgetApi` interface provides methods to interact with the Livechat widget.
+ * It allows you to perform various actions such as sending messages, setting themes, and managing the widget's state.
+ * It creates queue for widget functions execution using Kotlin Mutex, single function is executed at a time.
+ *
+ * ### Using `LivechatWidgetEventsListener`
+ * To get the real return value from the Livechat widget, you should use the [LivechatWidgetEventsListener].
+ * This listener provides events that you can handle to get the actual data from the widget.
+ *
+ */
+interface LivechatWidgetApi {
+    
+    /**
+     * Indicates if livechat widget is loaded.
+     */
+    val isWidgetLoaded: Boolean
+
+    /**
+     * Listener for livechat widget events. It allows to observe widget loading state, widget events and widget functions results.
+     */
+    var eventsListener: LivechatWidgetEventsListener?
+
+    /**
+     * [JwtProvider] gives livechat widget ability to authenticate.
+     * Must be set before calling [loadWidget] method. If not set, it will be taken from current `InAppChat` configuration.
+     */
+    var jwtProvider: JwtProvider?
+
+    /**
+     * Livechat widget domain.
+     * Must be set before calling [loadWidget] method. If not set, it will be taken from current `InAppChat` configuration.
+     */
+    var domain: String?
+
+    /**
+     * Triggers livechat widget loading. Does nothing, if widget is already loaded.
+     * You can observe loading's result by [LivechatWidgetEventsListener.onLoadingFinished] event.
+     * If you want to force load widget again, you need to call [reset] first.
+     * If you want to load widget with current `InAppChat` configuration, you can call [loadWidget] without parameters.
+     *
+     * @param widgetId livechat widget id to be loaded, if not provided, it will be taken from current configuration
+     * @param jwt jwt token for authentication, if not provided, it will be taken from current `InAppChat` configuration
+     * @param domain domain for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
+     * @param theme theme for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
+     */
+    fun loadWidget(
+        widgetId: String? = null,
+        jwt: String? = null,
+        domain: String? = null,
+        theme: String? = null,
+    )
+
+    /**
+     * Triggers livechat widget loading with current `InAppChat` configuration. Does nothing, if widget is already loaded.
+     * You can observe loading's result by [LivechatWidgetEventsListener.onLoadingFinished] event.
+     * If you want to force load widget again, you need to call [reset] first.
+     *
+     * @param widgetId livechat widget id to be loaded, if not provided, it will be taken from current configuration
+     */
+    fun loadWidget(
+        widgetId: String? = null,
+    ) = loadWidget(widgetId, jwt = null, domain = null, theme = null)
+
+    /**
+     * Triggers livechat widget loading with current `InAppChat` configuration. Does nothing, if widget is already loaded.
+     * You can observe loading's result by [LivechatWidgetEventsListener.onLoadingFinished] event.
+     * If you want to force load widget again, you need to call [reset] first.
+     */
+    fun loadWidget() = loadWidget(widgetId = null, jwt = null, domain = null, theme = null)
+
+    /**
+     * Pauses livechat widget connection, but widget stay loaded in WebView.
+     * Widget connection and loaded state are independent.
+     *
+     * By the connection you can control push notifications.
+     * Push notifications are active only when the connection is not active.
+     *
+     * Use [resumeConnection] to reestablish connection.
+     *
+     * To detect if the connection is paused use [LivechatWidgetEventsListener.onConnectionPaused] event.
+     */
+    fun pauseConnection()
+
+    /**
+     * Resumes livechat widget connection when you previously called [pauseConnection].
+     *
+     * By the connection you can control push notifications.
+     * Push notifications are active only when the connection is not active.
+     *
+     * Use [pauseConnection] to pause connection.
+     *
+     * To detect if the connection is resumed use [LivechatWidgetEventsListener.onConnectionResumed] event.
+     */
+    fun resumeConnection()
+
+    /**
+     * Sends a message with optional [InAppChatMobileAttachment].
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onMessageSent] event.
+     *
+     * @param message message to be send, max length allowed is 4096 characters
+     * @param attachment to create attachment use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64 and filename
+     */
+    fun sendMessage(message: String?, attachment: InAppChatMobileAttachment? = null)
+
+    /**
+     * Sends a message
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onMessageSent] event.
+     *
+     * @param message message to be send, max length allowed is 4096 characters
+     */
+    fun sendMessage(message: String?) = sendMessage(message = message, attachment = null)
+
+    /**
+     * Sends a draft message.
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onDraftSent] event.
+     *
+     * @param draft draft message to be send
+     */
+    fun sendDraft(draft: String)
+
+    /**
+     * Sends contextual data.
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onContextualDataSent] event.
+     *
+     * @param data contextual data in JSON format
+     * @param multiThreadFlag multithread strategy flag
+     */
+    fun sendContextualData(data: String, multiThreadFlag: MultithreadStrategy)
+
+    /**
+     * Requests current threads from livechat widget.
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onThreadsReceived] event.
+     */
+    fun getThreads()
+
+    /**
+     * Requests shown thread - active from livechat widget.
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onActiveThreadReceived] event.
+     */
+    fun getActiveThread()
+
+    /**
+     * Navigates livechat widget to thread specified by provided [threadId].
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onThreadShown] event.
+     *
+     * @param threadId thread to be shown
+     */
+    fun showThread(threadId: String)
+
+    /**
+     * Navigates livechat widget from [LivechatWidgetView.THREAD] back to [LivechatWidgetView.THREAD_LIST] destination in multithread widget. It does nothing if widget is not multithread.
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onThreadListShown] or [LivechatWidgetEventsListener.onWidgetViewChanged] event.
+     */
+    fun showThreadList()
+
+    /**
+     * Sets a livechat widget's language.
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onLanguageChanged] event.
+     *
+     * @param language language to be set
+     */
+    fun setLanguage(language: LivechatWidgetLanguage)
+
+    /**
+     * Sets a livechat widget's theme.
+     *
+     * You can observe result by [LivechatWidgetEventsListener.onThemeChanged] event.
+     *
+     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
+     * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
+     *
+     * @param themeName theme name to be set
+     */
+    fun setTheme(themeName: String)
+
+    /**
+     * Resets livechat widget state and loads blank page.
+     */
+    fun reset()
+
+}
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+public interface LivechatWidgetApi {
+    
+    boolean isWidgetLoaded();
+    void setEventsListener(@Nullable LivechatWidgetEventsListener eventsListener);
+    @Nullable LivechatWidgetEventsListener getEventsListener();
+    void setJwtProvider(@Nullable JwtProvider jwtProvider);
+    @Nullable JwtProvider getJwtProvider();
+    void setDomain(@Nullable String domain);
+    @Nullable String getDomain();
+    void loadWidget(@Nullable String widgetId, @Nullable String jwt, @Nullable String domain, @Nullable String theme);
+    void loadWidget(@Nullable String widgetId);
+    void loadWidget();
+    void pauseConnection();
+    void resumeConnection();
+    void sendMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
+    void sendMessage(@NotNull String message);
+    void sendDraft(@NotNull String draft);
+    void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy multiThreadFlag);
+    void getThreads();
+    void getActiveThread();
+    void showThread(@NotNull String threadId);
+    void showThreadList();
+    void setLanguage(@NotNull LivechatWidgetLanguage language);
+    void setTheme(@NotNull String themeName);
+    void reset();
+}
+```
+
+</p>
+</details>
 
 # Troubleshooting
 

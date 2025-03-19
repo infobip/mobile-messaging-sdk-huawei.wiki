@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `7.1.x` to `7.2.x`](#migration-from-71x-to-72x)
 * [Migration from `6.7.x` to `7.x.x`](#migration-from-67x-to-7xx)
 * [Migration from `6.2.x` to `6.3.x`](#migration-from-62x-to-63x)
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
@@ -11,6 +12,46 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-messages).
+
+## Migration from '7.1.x' to '7.2.x'
+
+### Changes for the in-app chat
+
+Version [7.2.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/7.2.0) onwards introduces following changes:
+
+#### Deprecated:
+
+- function `InAppChat.showInAppChatFragment(fragmentManager: FragmentManager, containerId: Int)`
+- function `InAppChat.hideInAppChatFragment(fragmentManager: FragmentManager)`
+- function `InAppChat.hideInAppChatFragment(fragmentManager: FragmentManager, disconnectChatWhenHidden: Bolean)`
+- function `InAppChat.showThreadsList()`
+
+#### Changed:
+
+| Deprecated API                                                                                                                | New API                                                                                                                                    |
+|-------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| enum `InAppChatWidgetView`                                                                                                    | enum `LivechatWidgetView`                                                                                                                  |
+| interface `InAppChat.JwtProvider`                                                                                             | interface `JwtProvider`                                                                                                                    |
+| function `InAppChat.setJwtProvider(jwtProvider: InAppChat.JwtProvider)`                                                       | function `InAppChat.setWidgetJwtProvider(jwtProvider: JwtProvider)`                                                                        |
+| function `InAppChat.getJwtProvider(): InAppChat.JwtProvider`                                                                  | function `InAppChat.getWidgetJwtProvider(): JwtProvider`                                                                                   |
+| function `InAppChat.setLanguage(language: String)`                                                                            | function `InAppChat.setLanguage(language: LivechatWidgetLanguage)`                                                                         |
+| function `InAppChat.setLanguage(language: String, resultListener: MobileMessaging.ResultListener<String>)`                    | function `InAppChat.setLanguage(language: LivechatWidgetLanguage, resultListener: MobileMessaging.ResultListener<LivechatWidgetLanguage>)` |
+| function `InAppChatView.setLanguage(locale: Locale)`                                                                          | function `InAppChatView.setLanguage(language: LivechatWidgetLanguage)`                                                                     |
+| function `InAppChatView.stopConnection()`                                                                                     | function `InAppChatView.pauseChatConnection()`                                                                                             |
+| function `InAppChatView.restartConnection()`                                                                                  | function `InAppChatView.resumeChatConnection()`                                                                                            |
+| function `InAppChatView.EventsListener.onChatLoaded(controlsEnabled: Boolean)`                                                | function `InAppChatView.EventsListener.onChatLoadingFinished(result: LivechatWidgetResult<Unit>)`                                          |
+| function `InAppChatView.EventsListener.onChatDisconnected()`                                                                  | function `InAppChatView.EventsListener.onChatConnectionPaused(result: LivechatWidgetResult<Unit>)`                                         |
+| function `InAppChatView.EventsListener.onChatReconnected()`                                                                   | function `InAppChatView.EventsListener.onChatConnectionResumed(result: LivechatWidgetResult<Unit>)`                                        |
+| function `InAppChatView.EventsListener.onChatWidgetThemeChanged(widgetThemeName: String)`                                     | function `InAppChatView.EventsListener.onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>)`                                    |
+| function `InAppChatView.EventsListener.onChatViewChanged(widgetView: InAppChatWidgetView)`                                    | function `InAppChatView.EventsListener.onChatViewChanged(widgetView: LivechatWidgetView)`                                                  |
+| function `InAppChatView.EventsListener.onAttachmentPreviewOpened(url: String?, type: String?, caption: String?)`              | function `InAppChatView.EventsListener.onChatAttachmentPreviewOpened(url: String?, type: String?, caption: String?)`                       |
+| function `InAppChatFragment.setLanguage(locale: Locale)`                                                                      | function `InAppChatFragment.setLanguage(language: LivechatWidgetLanguage)`                                                                 |
+| function `InAppChatFragment.EventsListener.onChatLoaded(controlsEnabled: Boolean)`                                            | function `InAppChatFragment.EventsListener.onChatLoadingFinished(result: LivechatWidgetResult<Unit>)`                                      |
+| function `InAppChatFragment.EventsListener.onChatDisconnected()`                                                              | function `InAppChatFragment.EventsListener.onChatConnectionPaused(result: LivechatWidgetResult<Unit>)`                                     |
+| function `InAppChatFragment.EventsListener.onChatReconnected()`                                                               | function `InAppChatFragment.EventsListener.onChatConnectionResumed(result: LivechatWidgetResult<Unit>)`                                    |
+| function `InAppChatFragment.EventsListener.onChatWidgetThemeChanged(widgetThemeName: String)`                                 | function `InAppChatFragment.EventsListener.onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>)`                                |
+| function `InAppChatFragment.EventsListener.onChatViewChanged(widgetView: InAppChatWidgetView)`                                | function `InAppChatFragment.EventsListener.onChatViewChanged(widgetView: LivechatWidgetView)`                                              |
+| function `InAppChatFragment.EventsListener.onAttachmentPreviewOpened(url: String?, type: String?, caption: String?): Boolean` | function `InAppChatFragment.EventsListener.onChatAttachmentPreviewOpened(url: String?, type: String?, caption: String?): Boolean`          |
 
 ## Migration from '6.7.x' to '7.x.x'
 
