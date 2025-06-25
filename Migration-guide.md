@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `7.10.x` to `7.11.x`](#migration-from-710x-to-711x)
 * [Migration from `7.1.x` to `7.2.x`](#migration-from-71x-to-72x)
 * [Migration from `6.7.x` to `7.x.x`](#migration-from-67x-to-7xx)
 * [Migration from `6.2.x` to `6.3.x`](#migration-from-62x-to-63x)
@@ -12,6 +13,12 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-messages).
+
+## Migration from '7.10.x' to '7.11.x'
+
+### Changes for the JWT error codes
+
+From this version, the JWT error codes are remapped from `20013` and `20014` to `JWT_TOKEN_STRUCTURE_INVALID` and `JWT_TOKEN_EXPIRED`, accordingly.
 
 ## Migration from '7.1.x' to '7.2.x'
 

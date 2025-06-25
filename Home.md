@@ -17,6 +17,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Users and installations](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations)
   - [Events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events)
   - [Personalization implementation for mobile apps with authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Personalization-implementation-for-mobile-apps-with-authorization)
+  - [User data authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data-authorization)
 * Messages and notifications management
   - [Message seen status](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-seen-status)
   - [Message store](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-Store)
@@ -33,6 +34,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Privacy-settings)
 * [In-app chat](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/In‐app-chat)
+* [JsonWebToken (JWT) structure and generation example](https://github.com/infobip/mobile-messaging-sdk-android/wiki/JsonWebToken-(JWT)-structure-and-generation-example)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-display-messages-when-app-is-running-in-the-foreground%3F)
