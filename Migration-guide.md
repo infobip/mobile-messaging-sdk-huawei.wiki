@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `7.11.x` to `8.x.x`](#migration-from-711x-to-8xx)
 * [Migration from `7.10.x` to `7.11.x`](#migration-from-710x-to-711x)
 * [Migration from `7.1.x` to `7.2.x`](#migration-from-71x-to-72x)
 * [Migration from `6.7.x` to `7.x.x`](#migration-from-67x-to-7xx)
@@ -13,6 +14,13 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-messages).
+
+## Migration from '7.11.x' to '8.x.x'
+
+### Introduction of Android 16
+Since this version, we provide support for Android 16:
+* compileSdkVersion was changed from 35 to 36
+* targetSdkVersion was changed from 35 to 36
 
 ## Migration from '7.10.x' to '7.11.x'
 
