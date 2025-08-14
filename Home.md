@@ -35,6 +35,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Privacy-settings)
 * [In-app chat](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/In‐app-chat)
 * [JsonWebToken (JWT) structure and generation example](https://github.com/infobip/mobile-messaging-sdk-android/wiki/JsonWebToken-(JWT)-structure-and-generation-example)
+* [Trusted domains security](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Trusted-domains-security)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-display-messages-when-app-is-running-in-the-foreground%3F)

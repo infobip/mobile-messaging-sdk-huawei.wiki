@@ -22,6 +22,7 @@
 * [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Privacy-settings)
 * [In-app chat](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/In‐app-chat)
 * [JsonWebToken (JWT) structure and generation example](https://github.com/infobip/mobile-messaging-sdk-android/wiki/JsonWebToken-(JWT)-structure-and-generation-example)
+* [Trusted domains security](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Trusted-domains-security)
 
 #### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki#getting-started-guides)
 
