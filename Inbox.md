@@ -16,7 +16,7 @@ Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-huaw
 
 ## Fetching Inbox messages
 
-Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is the case-sensitive data.
+Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is case-sensitive data.
 
 Mobile Messaging Inbox SDK provides two APIs for fetching messages:
 - API that requires user to be authenticated (uses access token based authorization)
@@ -30,7 +30,7 @@ Mobile Messaging Inbox SDK provides two APIs for fetching messages:
             }
         })
     ```
-    This API is more secure and should be used in production although it requires additional effort to be used. This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side (See [how to generate JWT](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Inbox-authorization#Example)). In order to enable this API, choose the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on your [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles).
+    This API is more secure and should be used in production, although it requires additional effort to be used. This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side (See [how to generate JWT](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Inbox-authorization#Example)). In order to enable this API, choose the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on your [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 - API that does not require user to be authenticated (uses application code based authorization)
     ```kotlin
@@ -42,9 +42,9 @@ Mobile Messaging Inbox SDK provides two APIs for fetching messages:
             }
         })
     ```
-    This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles) and should be used only for testing and demo purposes. It has no additional requirements and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
+    This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles) and should be used only for testing and demo purposes. It has no additional requirements, and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
-### Possible errors responses
+### Possible error responses
 
 You need to be very cautious about the Infobip server response when fetching users messages using JWT token based authorization. 
 
@@ -70,7 +70,7 @@ MobileInbox.getInstance(this).fetchInbox(
             if (result.error.code == "UNAUTHORIZED") {
                 //TODO: I'm pretty sure the JWT token payload is correct here,
                 // it's just the token got expired,
-                // I will call my backend to reissue the fresh token for me and try again.")
+                // I will call my backend to reissue the fresh token for me and try again.
             }
         }
     })
@@ -86,7 +86,7 @@ The complete information about the JWT token requirements and implementation det
 ### Filtering options
 
 You can specify the following filtering options to fetch Inbox messages:
-- filtering by particular time interval to get messages with `sendDateTime` greater than or equal `MobileInboxFilterOptions.fromDateTime` and less than `MobileInboxFilterOptions.toDateTime`. By default or in case of `null`, filter by date/time is not applied. For example the following `fetchInbox` call would return Inbox messages sent for current day:
+- filtering by particular time interval to get messages with `sendDateTime` greater than or equal `MobileInboxFilterOptions.fromDateTime` and less than `MobileInboxFilterOptions.toDateTime`. By default, or in case of `null`, filter by date/time is not applied. For example the following `fetchInbox` call would return Inbox messages sent for current day:
  
 ```kotlin
 val now = Date()
@@ -107,11 +107,13 @@ MobileInbox.getInstance(this).fetchInbox(
             // handle error or get inbox data:
             Log.d("inbox", "Total number of messages ${inbox?.countTotal}")
             Log.d("inbox", "Total number of unread messages ${inbox?.countUnread}")
+            Log.d("inbox", "Total number of filtered messages ${inbox?.countTotalFiltered}")
+            Log.d("inbox", "Total number of unread filtered messages ${inbox?.countUnreadFiltered}")
             Log.d("inbox", "Fetched messages ${inbox?.messages}")
         }})
 ```
 
-- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `null`, filter by topic is not applied.
+- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default, or in case of `null`, filter by topic is not applied.
 
 ```kotlin
 val promoMessagesFilter = MobileInboxFilterOptions(null, null, "myPromoTopic", null)
@@ -124,8 +126,21 @@ MobileInbox.getInstance(this).fetchInbox(
             // get messages, message counters from `inbox` or handle `error`
         }})
 ```
+- filtering by multiple topics can be handy if you have a specific UI/UX approach to show messages from multiple topics on the same place. By default, or in case of `null`, filter by topics is not applied.
 
-- limiting the maximum number of messages that will be returned by Infobip server. By default or in case of `null`, server returns 20 messages as maximum. This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
+```kotlin
+val promoMessagesFilter = MobileInboxFilterOptions(null, null, Arrays.asList("myPromoTopic", "myOfferTopic"), null)
+MobileInbox.getInstance(this).fetchInbox(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    promoMessagesFilter,
+    object : MobileMessaging.ResultListener<Inbox>() {
+        override fun onResult(result: Result<Inbox, MobileMessagingError>) {
+            // get messages, message counters from `inbox` or handle `error`
+        }})
+```
+
+- limiting the maximum number of messages that will be returned by Infobip server. By default, or in case of `null`, server returns 20 messages as maximum. This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
     
 ```kotlin
 val myMessages: List<InboxMessage> = listOf()
