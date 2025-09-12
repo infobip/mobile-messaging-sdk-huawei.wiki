@@ -38,7 +38,7 @@ In-app chat is a mobile component for connecting and interacting with the [Infob
 # Requirements
 
 - Android Studio
-- Supported API Levels: 21 (Android 5.0 - Lollipop) - 35 (Android 15.0 - Vanilla Ice Cream)
+- Supported API Levels: 21 (Android 5.0 - Lollipop) - 36 (Android 16.0 - Baklava)
 - HMS Core (APK) 4.0.0.300 or later
 - [AppGallery](https://huaweimobileservices.com/appgallery/)
 - [AndroidX](https://developer.android.com/jetpack/androidx/migrate)
@@ -96,7 +96,7 @@ Now, you can start sending messages.
 
 # Display an In-app chat screen
 
-The In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. You can initialize a chat view with just one line of code:
+The In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. You can initialize a chat with just one line of code:
 
 ```kotlin
 InAppChat.getInstance(context).inAppChatScreen().show()
@@ -112,6 +112,71 @@ InAppChat.getInstance(context).inAppChatScreen().show();
 </details>
 
 It will immediately open a chat activity on top of a current activity. It is quick and simple to integrate full screen end-to-end chat solution.
+
+### Listening for Chat Events
+
+You can listen for various in-app chat events (such as message sent, received, or chat closed) by setting an `eventsListener` before showing the chat screen.
+
+**Typical use cases:**
+- **Logging:** Track chat activity for debugging or audits.
+- **Analytics:** Measure user engagement (e.g., chat opened, message sent) and send data to analytics platforms.
+- **Custom UI Updates:** Update your app UI, such as showing badges for new messages or reacting to chat closure.
+- **User Feedback:** Trigger surveys or prompts after chat interactions.
+
+```kotlin
+val chatScreen = InAppChat.getInstance(context).inAppChatScreen()
+chatScreen.eventsListener = object : InAppChatEventsListener {
+    // Override other methods as needed
+}
+chatScreen.show()
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChatScreen chatScreen = InAppChat.getInstance(context).inAppChatScreen();
+chatScreen.setEventsListener(new InAppChatEventsListener() {
+    // Override other methods as needed
+});
+chatScreen.show();
+```
+
+</p>
+</details>
+
+### Handling Chat Errors
+
+You can handle chat-related errors by setting an `errorHandler` before showing the chat screen.
+
+**Typical use cases:**
+- **User Notifications:** Show friendly error messages if chat fails to load or send.
+- **Error Logging:** Report errors to remote logging services for monitoring.
+- **Fallback Actions:** Redirect users to alternative support channels if chat is unavailable.
+
+```kotlin
+val chatScreen = InAppChat.getInstance(context).inAppChatScreen()
+chatScreen.errorHandler = object : InAppChatErrorsHandler {
+    // Override other methods as needed
+}
+chatScreen.show()
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChatScreen chatScreen = InAppChat.getInstance(context).inAppChatScreen();
+chatScreen.setErrorHandler(new InAppChatErrorsHandler() {
+    // Override other methods as needed
+});
+chatScreen.show();
+```
+
+</p>
+</details>
+
+You can use the provided `DefaultInAppChatViewEventsListener` and `DefaultInAppChatErrorHandler` classes to override only the methods you need.
 
 In-app chat SDK provides also another more flexible and customizable ways to show chat. To prepare tailor-made chat read [Advanced](#advanced) section. Together with chat [customization options](#customize-an-in-app-chat) you can integrate In-app chat to perfectly fit all your design needs.
 
@@ -251,20 +316,24 @@ class MainActivity: AppCompatActivity() {
         //3. Set errors handler
         fragment.errorsHandler = object : InAppChatFragment.ErrorsHandler {
             override fun handlerError(error: String) {
-                //Your custom handling of general error or use a default handler
-                fragment.defaultErrorsHandler.handlerError(error)
+                //DEPRECATED
+                //Use handleError(exception) instead. InAppChatException will be thrown as replacement. This function will be removed soon.
             }
 
             override fun handlerWidgetError(error: String) {
-                //Your custom handling of Livechat widget error or use default handler
-                fragment.defaultErrorsHandler.handlerWidgetError(error)
+                //DEPRECATED
+                //Use handleError(exception) instead. LivechatWidgetException will be thrown as replacement. This function will be removed soon.
             }
 
             override fun handlerNoInternetConnectionError(hasConnection: Boolean) {
-                //Your custom handling of missing network connection error or use default handler
-                fragment.defaultErrorsHandler.handlerNoInternetConnectionError(hasConnection)
+                //DEPRECATED
+                //Use handleError(exception) instead. InAppChatException.NO_INTERNET_CONNECTION will be thrown as replacement. This function will be removed soon.
             }
 
+            override fun handleError(exception: InAppChatException): Boolean {
+                //Return true if you handled the exception, otherwise fragment's default handler will be used
+                return fragment.defaultErrorsHandler.handleError(exception)
+            }
         }
         
         //4. Add fragment to your activity
@@ -399,20 +468,26 @@ class MainActivity extends AppCompatActivity {
         fragment.setErrorsHandler(new InAppChatFragment.ErrorsHandler() {
             @Override
             public void handlerError(@NonNull String error) {
-                //Your custom handling of general error or use a default handler
-                fragment.getDefaultErrorsHandler().handlerError(error);
+                //DEPRECATED
+                //Use handleError(exception) instead. InAppChatException will be thrown as replacement. This function will be removed soon.
             }
 
             @Override
             public void handlerWidgetError(@NonNull String error) {
-                //Your custom handling of Livechat widget error or use default handler
-                fragment.getDefaultErrorsHandler().handlerWidgetError(error);
+                //DEPRECATED
+                //Use handleError(exception) instead. LivechatWidgetException will be thrown as replacement. This function will be removed soon.
             }
 
             @Override
             public void handlerNoInternetConnectionError(boolean hasConnection) {
-                //Your custom handling of missing network connection error or use default handler
-                fragment.getDefaultErrorsHandler().handlerNoInternetConnectionError(hasConnection);
+                //DEPRECATED
+                //Use handleError(exception) instead. InAppChatException.NO_INTERNET_CONNECTION will be thrown as replacement. This function will be removed soon.
+            }
+
+            @Override
+            public boolean handleError(@NonNull InAppChatException exception) {
+                //Return true if you handled the exception, otherwise fragment's default handler will be used
+                return fragment.getDefaultErrorsHandler().handleError(exception);
             }
         });
 
@@ -440,7 +515,6 @@ class InAppChatFragment {
 
     /**
      * [InAppChatFragment] events listener allows you to listen to chat related events.
-     * Your in-app chat events listener set using [InAppChat.setEventsListener] is used as initial default value.
      */
     var eventsListener: InAppChatFragment.EventsListener? = InAppChat.getInstance(context).eventsListener
 
@@ -793,21 +867,25 @@ class MainActivity: AppCompatActivity() {
 
     //3. Sets InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
     inAppChatView.errorsHandler = object : InAppChatView.ErrorsHandler {
-      override fun handlerError(error: String) {
-        //Your custom handling of general error or use a default handler
-        inAppChatView.defaultErrorsHandler.handlerError(error);
-      }
+        override fun handlerError(error: String) {
+            //DEPRECATED
+            //Use handleError(exception) instead. InAppChatException will be thrown as replacement. This function will be removed soon.
+        }
 
-      override fun handlerWidgetError(error: String) {
-        //Your custom handling of Livechat widget error or use default handler
-        inAppChatView.defaultErrorsHandler.handlerWidgetError(error);
-      }
+        override fun handlerWidgetError(error: String) {
+            //DEPRECATED
+            //Use handleError(exception) instead. LivechatWidgetException will be thrown as replacement. This function will be removed soon.
+        }
 
-      override fun handlerNoInternetConnectionError(hasConnection: Boolean) {
-        //Your custom handling of missing network connection error or use default handler
-        inAppChatView.defaultErrorsHandler.handlerNoInternetConnectionError(hasConnection);
-      }
+        override fun handlerNoInternetConnectionError(hasConnection: Boolean) {
+            //DEPRECATED
+            //Use handleError(exception) instead. InAppChatException.NO_INTERNET_CONNECTION will be thrown as replacement. This function will be removed soon.
+        }
 
+        override fun handleError(exception: InAppChatException): Boolean {
+            //Return true if you handled the exception, otherwise view's default handler will be used
+            return inAppChatView.defaultErrorsHandler.handleError(exception)
+        }
     }
     
   }
@@ -948,20 +1026,26 @@ public class MainActivity extends AppCompatActivity {
         inAppChatView.setErrorsHandler(new InAppChatView.ErrorsHandler() {
             @Override
             public void handlerError(@NonNull String error) {
-                //Your custom handling of general error or use default handler
-                inAppChatView.getDefaultErrorsHandler().handlerError(error);
+                //DEPRECATED
+                //Use handleError(exception) instead. InAppChatException will be thrown as replacement. This function will be removed soon.
             }
 
             @Override
             public void handlerWidgetError(@NonNull String error) {
-                //Your custom handling of Livechat widget error or use default handler
-                inAppChatView.getDefaultErrorsHandler().handlerWidgetError(error);
+                //DEPRECATED
+                //Use handleError(exception) instead. LivechatWidgetException will be thrown as replacement. This function will be removed soon.
             }
 
             @Override
-            public void handlerNoInternetConnectionError(@NonNull Boolean hasConnection) {
-                //Your custom handling of missing network connection error or use default handler
-                inAppChatView.getDefaultErrorsHandler().handlerNoInternetConnectionError(hasConnection);
+            public void handlerNoInternetConnectionError(boolean hasConnection) {
+                //DEPRECATED
+                //Use handleError(exception) instead. InAppChatException.NO_INTERNET_CONNECTION will be thrown as replacement. This function will be removed soon.
+            }
+
+            @Override
+            public boolean handleError(@NonNull InAppChatException exception) {
+                //Return true if you handled the exception, otherwise view's default handler will be used
+                return inAppChatView.getDefaultErrorsHandler().handleError(exception);
             }
         });
     }
@@ -1627,7 +1711,9 @@ In-app chat SDK provides you multiple useful chat related events. Based on the a
 If you display chat:
 - as [`InAppChatScreen`](#display-an-in-app-chat-screen), you can observe the events using [`InAppChatEventsListener`](https://github.com/infobip/mobile-messaging-sdk-huawei/blob/master/infobip-mobile-messaging-huawei-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatEventsListener.kt) interface:
   ```kotlin
-  InAppChat.getInstance(context).setEventsListener(InAppChatEventsListener)
+  InAppChat.getInstance(context).inAppChatScreen().eventsListener = object: InAppChatEventsListener { 
+    //TODO override interface callbacks
+  }
   ```
 - as `InAppChatFragment`, you can observe the events using [`InAppChatFragment.EventsListener`](https://github.com/infobip/mobile-messaging-sdk-huawei/blob/master/infobip-mobile-messaging-huawei-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatFragment.kt#L85-L106) interface:
   ```kotlin
