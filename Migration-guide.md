@@ -1,4 +1,6 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `8.7.x` to `8.8.x`](#migration-from-87x-to-88x)
+* [Migration from `8.5.x` to `8.6.x`](#migration-from-85x-to-86x)
 * [Migration from `8.3.x` to `8.4.x`](#migration-from-83x-to-84x)
 * [Migration from `7.11.x` to `8.x.x`](#migration-from-711x-to-8xx)
 * [Migration from `7.10.x` to `7.11.x`](#migration-from-710x-to-711x)
@@ -15,6 +17,14 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-messages).
+
+## Migration from '8.7.x' to '8.8.x'
+
+See [migration-8.7.x-to-8.8.x](migration-8.7.x-to-8.8.x)
+
+## Migration from '8.5.x' to '8.6.x'
+
+See [migration-8.5.x-to-8.6.x](migration-8.5.x-to-8.6.x)
 
 ## Migration from '8.3.x' to '8.4.x'
 

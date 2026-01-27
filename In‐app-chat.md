@@ -154,6 +154,34 @@ You can handle chat-related errors by setting an `errorHandler` before showing t
 - **Error Logging:** Report errors to remote logging services for monitoring.
 - **Fallback Actions:** Redirect users to alternative support channels if chat is unavailable.
 
+**Error types:**
+
+The In-app chat SDK displays three types of errors to users:
+
+1. **Full Screen Error** - Displayed as a full-screen view when the chat fails to load completely. Users can tap a "Refresh" button to retry loading the chat.
+    - **Behavior:** This error is fully handled by the In-app chat SDK and will always be displayed when a critical loading failure occurs.
+    - **Customization:** You can only customize its appearance using [chat customization options](#customize-an-in-app-chat). You cannot prevent it from being shown.
+
+2. **Network Connection Error** - Displayed as a warning snackbar when the device loses internet connectivity.
+    - **Behavior:** This error is shown by the default error handler.
+    - **Customization:** You can either:
+        - Use a custom `errorHandler` to handle network errors yourself (the snackbar will not be shown)
+        - Use the default error handler and customize the snackbar appearance using [chat customization options](#customize-an-in-app-chat)
+
+3. **Chat Error Snackbar** - Displayed as a snackbar for chat operation errors such as message send failures, API errors, or other non-critical issues.
+    - **Behavior:** This error is shown by the default error handler.
+    - **Customization:** You can either:
+        - Use a custom `errorHandler` to handle chat errors yourself (the snackbar will not be shown)
+        - Use the default error handler and customize the snackbar appearance using [chat customization options](#customize-an-in-app-chat)
+
+<p align="center">
+  <img src="images/ChatFullScreenError.jpeg" alt="Full Screen Error" width="250"/>
+  <img src="images/ChatNetworkError.jpeg" alt="Network Connection Error" width="250"/>
+  <img src="images/ChatSnackbarError.jpeg" alt="Chat Error Snackbar" width="250"/>
+</p>
+
+**Setting a custom error handler:**
+
 ```kotlin
 val chatScreen = InAppChat.getInstance(context).inAppChatScreen()
 chatScreen.errorHandler = object : InAppChatErrorsHandler {
@@ -1313,15 +1341,40 @@ Theme attribute `ibChatStyle` supports the following chat style attributes. See 
 <style name="InAppChat.Demo.Chat" parent="Demo">
     <item name="ibChatBackgroundColor">@android:color/white</item>
     <item name="ibChatProgressBarColor">@android:color/black</item>
-    <item name="ibChatNetworkConnectionErrorText">Your custom network connection error message</item>
-    <item name="ibChatNetworkConnectionErrorTextColor">@android:color/black</item>
+
+    <!-- Network Connection Error (displayed as snackbar when internet connection is lost) -->
+    <item name="ibChatNetworkConnectionErrorText">No internet connection.</item>
+    <item name="ibChatNetworkConnectionErrorTextColor">@android:color/white</item>
     <item name="ibChatNetworkConnectionErrorTextAppearance">@style/TextAppearance.MaterialComponents.Subtitle1</item>
-    <item name="ibChatNetworkConnectionErrorLabelBackgroundColor">@android:color/gray</item>
+    <item name="ibChatNetworkConnectionErrorBackgroundColor">@android:color/black</item>
+    <item name="ibChatNetworkConnectionErrorIcon">@drawable/ib_chat_network_error_icon</item>
+    <item name="ibChatNetworkConnectionErrorIconTint">@android:color/white</item>
+
+    <!-- Chat Error Snackbar (displayed for chat operation errors) -->
+    <item name="ibChatSnackbarErrorTextColor">@android:color/white</item>
+    <item name="ibChatSnackbarErrorTextAppearance">@style/TextAppearance.MaterialComponents.Subtitle1</item>
+    <item name="ibChatSnackbarErrorBackgroundColor">@android:color/black</item>
+    <item name="ibChatSnackbarErrorIcon">@drawable/ib_chat_error_icon</item>
+    <item name="ibChatSnackbarErrorIconTint">@android:color/white</item>
+
+    <!-- Full Screen Error (displayed when chat fails to load) -->
+    <item name="ibChatFullScreenErrorTitleText">Something went wrong</item>
+    <item name="ibChatFullScreenErrorTitleTextColor">@android:color/black</item>
+    <item name="ibChatFullScreenErrorTitleTextAppearance">@style/TextAppearance.MaterialComponents.Headline6</item>
+    <item name="ibChatFullScreenErrorDescriptionText">Try again, later or contact customer support.</item>
+    <item name="ibChatFullScreenErrorDescriptionTextColor">@android:color/black</item>
+    <item name="ibChatFullScreenErrorDescriptionTextAppearance">@style/TextAppearance.MaterialComponents.Body1</item>
+    <item name="ibChatFullScreenErrorBackgroundColor">@android:color/white</item>
+    <item name="ibChatFullScreenErrorIcon">@drawable/ib_chat_error</item>
+    <item name="ibChatFullScreenErrorIconTint">@null</item>
+    <item name="ibChatFullScreenErrorRefreshButtonText">Refresh</item>
+    <item name="ibChatFullScreenErrorRefreshButtonTextColor">@android:color/black</item>
+    <item name="ibChatFullScreenErrorRefreshButtonVisible">true</item>
 </style>
 ```
 
 > ### Note:
-> `ibChatNetworkConnectionErrorTextColor` value takes precedence over `ibChatNetworkConnectionErrorTextAppearance`'s `textColor` attribute value.
+> `ibChatNetworkConnectionErrorTextColor`, `ibChatSnackbarErrorTextColor`, `ibChatFullScreenErrorTitleTextColor`, `ibChatFullScreenErrorDescriptionTextColor` and `ibChatFullScreenErrorRefreshButtonTextColor` values take precedence over their respective `*TextAppearance` and `textColor` attributes values.
 
 ### Chat input style
 
