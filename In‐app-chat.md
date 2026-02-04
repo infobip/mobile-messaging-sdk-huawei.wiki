@@ -77,7 +77,7 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:+'
 }
 ```
-Starting from [1.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/1.0.0) version method for activation of in-app chat service should be called after initializing 
+Starting from [1.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/1.0.0) version method for activation of in-app chat service should be called after initializing
 MobileMessaging SDK:
 ```kotlin
     InAppChat.getInstance(context).activate()
@@ -252,7 +252,7 @@ class MainActivity: AppCompatActivity() {
         fragment = InAppChatFragment()
         fragment.withInput = false
         fragment.withToolbar = true
-        
+
         //2. Set events listener
         fragment.eventsListener = object : InAppChatFragment.EventsListener {
 
@@ -349,7 +349,7 @@ class MainActivity: AppCompatActivity() {
                 return fragment.defaultErrorsHandler.handleError(exception)
             }
         }
-        
+
         //4. Add fragment to your activity
         supportFragmentManager
             .beginTransaction()
@@ -382,7 +382,7 @@ class MainActivity extends AppCompatActivity {
 
             @Override
             public void onChatLoadingFinished(@NonNull LivechatWidgetResult<Unit> result) {
-                //Called once chat has been loaded and connection established. 
+                //Called once chat has been loaded and connection established.
             }
 
             @Override
@@ -611,7 +611,7 @@ class InAppChatFragment {
      * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
      */
     fun sendContextualData(data: String, strategy: MultithreadStrategy)
-    
+
     /**
      * Sends a message defined by [payload] data with optional [threadId].
      *
@@ -768,7 +768,7 @@ Starting from [4.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/rel
 
 ```kotlin
 class MainActivity: AppCompatActivity() {
-  
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     //1. Injects activity's lifecycle
@@ -876,7 +876,7 @@ class MainActivity: AppCompatActivity() {
       ) {
           //Called when attachment from chat has been interacted.
       }
-      
+
     }
 
     //3. Sets InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
@@ -887,7 +887,7 @@ class MainActivity: AppCompatActivity() {
             return inAppChatView.defaultErrorsHandler.handleError(exception)
         }
     }
-    
+
   }
 
 }
@@ -911,7 +911,7 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onChatLoadingFinished(@NonNull LivechatWidgetResult<Unit> result) {
-                //Called once chat has been loaded and connection established. 
+                //Called once chat has been loaded and connection established.
             }
 
             @Override
@@ -1051,7 +1051,7 @@ class InAppChatView {
      * Returns true if a chat is synchronized and multithread feature is enabled; otherwise returns false
      */
     val isMultiThread: Boolean
-    
+
     /**
      * [InAppChatView] event listener to listen to Livechat widget events.
      */
@@ -1307,7 +1307,7 @@ InAppChat.getInstance(context).setTheme(
 
 ### Toolbar style
 
-Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` support same toolbar style attributes. See also a [list of supported attributes](#textappearance-attributes) for 
+Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` support same toolbar style attributes. See also a [list of supported attributes](#textappearance-attributes) for
 `TextAppearance`.
 
 ```xml
@@ -1701,7 +1701,7 @@ InAppChat.getInstance(context).resetMessageCounter();
 </details>
 
 You can set up a broadcast receiver for [`InAppChatEvent.UNREAD_MESSAGES_COUNTER_UPDATED`](#broadcast-events) with an extra broadcast parameter `BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT` of `int` value,
-in 
+in
 order to get updates about the counter in runtime, for example:
 ```xml
 <receiver android:name=".UnreadMessagesCounterReceiver" android:exported="false">
@@ -1739,7 +1739,7 @@ In-app chat SDK provides you multiple useful chat related events. Based on the a
 If you display chat:
 - as [`InAppChatScreen`](#display-an-in-app-chat-screen), you can observe the events using [`InAppChatEventsListener`](https://github.com/infobip/mobile-messaging-sdk-huawei/blob/master/infobip-mobile-messaging-huawei-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatEventsListener.kt) interface:
   ```kotlin
-  InAppChat.getInstance(context).inAppChatScreen().eventsListener = object: InAppChatEventsListener { 
+  InAppChat.getInstance(context).inAppChatScreen().eventsListener = object: InAppChatEventsListener {
     //TODO override interface callbacks
   }
   ```
@@ -1760,7 +1760,7 @@ If you display chat:
 
 ## Broadcast events
 
-In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) plus following chat specific events which you can 
+In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) plus following chat specific events which you can
 receive with intents in broadcast receivers:
 
 | Event | Parameters | Description |
@@ -1912,6 +1912,18 @@ InAppChat.getInstance(context).setLanguage(LivechatWidgetLanguage.SPANISH)
 
 ```java
 InAppChat.getInstance(context).setLanguage(LivechatWidgetLanguage.SPANISH);
+```
+
+</p>
+</details>
+
+```xml
+Layout direction is automatically switched for Right-to-left languages. To turn it off override this manifest parameter:
+
+<application
+...
+        android:supportsRtl="false"
+        tools:replace="android:supportsRtl" />
 ```
 
 </p>
@@ -2071,7 +2083,7 @@ LivechatWidgetApi api = InAppChat.getInstance(context).getLivechatWidgetApi();
  *
  */
 interface LivechatWidgetApi {
-    
+
     /**
      * Indicates if livechat widget is loaded.
      */
@@ -2184,7 +2196,7 @@ interface LivechatWidgetApi {
      * @param threadId The ID of the existing thread to send the message to. If `null`, the active thread will be used.
      */
     fun send(payload: MessagePayload, threadId: String? = null)
-  
+
     /**
      * Sends a message defined by the given [payload] to the currently active thread.
      *
@@ -2277,7 +2289,7 @@ interface LivechatWidgetApi {
 
 ```java
 public interface LivechatWidgetApi {
-    
+
     boolean isWidgetLoaded();
     void setEventsListener(@Nullable LivechatWidgetEventsListener eventsListener);
     @Nullable LivechatWidgetEventsListener getEventsListener();
