@@ -26,7 +26,7 @@ Clone SDK repository and open the project in Android Studio. Go to `infobip-mobi
 
 | Product flavour | Description |
 | --- | --- |
-| `push` | application with simple layout which receives messages sent from the portal or through API |
+| `push` | application with simple layout which receives messages sent from the portal or through API; includes personalize menu options (simple, force depersonalize, keep as lead, set as primary) |
 | `deeplink` | application which handles deeplinks in messages as described in: [How can I use "deeplink" from custom payload to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page%3F) |
 | `web` | application which receives push messages and opens web view on notification tap as described in: [How to open application webView on message tap?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap%3F) |
 | `chat` | application with simple chat view layout where you can send messages and receive messages from API |

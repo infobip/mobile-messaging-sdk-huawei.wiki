@@ -16,7 +16,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Server errors](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Server-errors)
 * [Users and installations](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations)
   - [Events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events)
-  - [Personalization implementation for mobile apps with authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Personalization-implementation-for-mobile-apps-with-authorization)
+  - [Personalization implementation for mobile apps with authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Personalization-implementation-for-mobile-apps-with-authorization) — includes `setDeviceAsPrimary` flag for personalizing and marking installation as primary in a single call
   - [User data authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data-authorization)
 * Messages and notifications management
   - [Message seen status](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-seen-status)
