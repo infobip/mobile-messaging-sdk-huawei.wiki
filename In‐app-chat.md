@@ -1593,6 +1593,7 @@ val tapReceiver = object: BroadcastReceiver() {
         val action = OpenLivechatAction.parseFrom(message)
         if (message.isChatMessage()) {
             // in-app chat message push notification tapped
+            val threadId = action?.threadId // available when provided by the chat push payload
         } else if (action != null) {
             // notification action "Open chatbot in LiveChat" triggered
         }
@@ -1611,6 +1612,7 @@ private final BroadcastReceiver tapReceiver = new BroadcastReceiver() {
         OpenLivechatAction action = OpenLivechatAction.parseFrom(message);
         if (message.isChatMessage()) {
             // in-app chat message notification tapped
+            String threadId = action != null ? action.threadId : null; // available when provided by the chat push payload
         } else if (action != null) {
             // notification action "Open chatbot in LiveChat" triggered
         }
@@ -1624,12 +1626,14 @@ LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, new Int
 
 ## Handle notification interaction
 
-In-app chat SDK implements default behaviour:
-- in-app chat message push notification tap opens application's default launcher activity (can be changed in [Notification settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#callback-activity))
-- notification action _Open chatbot in LiveChat_ interaction opens the [in-app chat screen](#display-an-in-app-chat-screen)
+Version [9.4.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/9.4.0) onwards provides the following default interaction behavior:
+- When an in-app chat message push notification contains a valid `threadId`, the SDK opens the [in-app chat screen](#display-an-in-app-chat-screen). In multi-thread mode, it navigates to the specified thread. In single-thread mode, it opens the current chat and ignores the thread ID.
+- When an in-app chat message push notification does not contain a valid `threadId`, the SDK opens the callback activity configured in [Notification settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#callback-activity).
+- A notification action _Open chatbot in LiveChat_ opens the in-app chat screen. In multi-thread mode, the SDK creates a thread with the optional keyword or opens the new-thread screen when the keyword is absent. In single-thread mode, it sends the keyword to the current chat when present.
 
 You can define custom notification interaction handling by implementing `InAppChatNotificationInteractionHandler` interface and passing the instance into the In-app chat SDK.
 `InAppChatNotificationInteractionHandler.onNotificationInteracted(message: Message)` is triggered every time in-app chat-related notification has been interacted with.
+Setting a custom handler replaces the default behavior, so the application is responsible for opening the appropriate screen.
 
 ```kotlin
 val notificationInteractionHandler = object: InAppChatNotificationInteractionHandler() {
@@ -1637,6 +1641,7 @@ val notificationInteractionHandler = object: InAppChatNotificationInteractionHan
         val action = OpenLivechatAction.parseFrom(message)
         if (message.isChatMessage()) {
             // in-app chat message push notification tapped
+            val threadId = action?.threadId // available when provided by the chat push payload
         } else if (action != null) {
             // notification action "Open chatbot in LiveChat" triggered
         }
@@ -1654,6 +1659,7 @@ private InAppChatNotificationInteractionHandler notificationInteractionHandler =
         OpenLivechatAction action = OpenLivechatAction.parseFrom(message);
         if (message.isChatMessage()) {
             // in-app chat message notification tapped
+            String threadId = action != null ? action.threadId : null; // available when provided by the chat push payload
         } else if (action != null) {
             // notification action "Open chatbot in LiveChat" triggered
         }
@@ -2607,6 +2613,6 @@ If your [Livechat widget](https://portal.infobip.com/apps/livechat/widgets/) set
 
 Please re-check the [quick start guide](https://github.com/infobip/mobile-messaging-sdk-huawei#quick-start-guide) and the steps mentioned above.
 
-4. When a chat push notification is tapped, the app is invoked, and remains wherever it previously was - but I want it to display the chat related to the push notification I tapped.
+4. What happens when a chat push notification is tapped?
 
-InAppChat cannot present itself: if needs the parent application (your app) to present it. So, when a push notification is tapped, your app needs to recognise that event, and present the chat if you wish so. You can detect when a push notification is tapped, its nature and content, by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events). For this case, the event you are looking for is called [`NOTIFICATION_TAPPED`](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Library-events#notification_tapped).
+Version [9.4.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/9.4.0) onwards, the default notification interaction handler opens the In-app chat screen when the chat push payload contains a valid `threadId`. For a multi-thread widget, it navigates to the specified thread. For a single-thread widget, it opens the current chat and ignores the thread ID. When the payload does not contain a valid `threadId`, the SDK opens the configured callback activity instead. On earlier SDK versions, a chat push notification opens the configured callback activity regardless of `threadId`. See [Handle notification interaction](#handle-notification-interaction) to customize this behavior.
