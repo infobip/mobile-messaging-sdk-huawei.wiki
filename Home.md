@@ -13,7 +13,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 ## Features and APIs
 * [Library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events)
-* [Server errors](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Server-errors)
+* [Server and SDK errors](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Server-errors)
+  - [Local Inbox errors](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Server-errors#local-sdk-errors-used-by-inbox)
 * [Users and installations](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations)
   - [Events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events)
   - [Personalization implementation for mobile apps with authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Personalization-implementation-for-mobile-apps-with-authorization) — includes `setDeviceAsPrimary` flag for personalizing and marking installation as primary in a single call
@@ -29,6 +30,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [In-app messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-messages)
   - [Mirror push notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Mirror-push-notifications)
 * [Inbox](Inbox)
+  - [Cursor pagination](Inbox#pagination-with-cursor)
+  - [Deleting Inbox messages](Inbox#deleting-inbox-messages)
   - [Inbox authorization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Inbox-authorization)
 * [~~Geofencing API~~ DEPRECATED](Geofencing-API)
 * [Android Manifest components](Android-Manifest-components)

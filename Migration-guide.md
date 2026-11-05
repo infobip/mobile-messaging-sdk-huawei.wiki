@@ -89,6 +89,8 @@ Since this version, we provide support for Android 16:
 
 From this version, the JWT error codes are remapped from `20013` and `20014` to `JWT_TOKEN_STRUCTURE_INVALID` and `JWT_TOKEN_EXPIRED`, accordingly.
 
+**Current Inbox APIs:** the string `"20013"` is reused for `InternalSdkError.INBOX_INVALID_PARAMETERS` (invalid Inbox input). This does not change the JWT migration above: current JWT structure/expiration checks still return `"JWT_TOKEN_STRUCTURE_INVALID"` / `"JWT_TOKEN_EXPIRED"`. Do not interpret every `"20013"` as a JWT error when supporting multiple SDK versions; consider the SDK version and operation. See the [current local SDK error reference](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Server-errors#local-sdk-errors-used-by-inbox) and [historical JWT codes](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Server-errors#historical-jwt-codes).
+
 ## Migration from '7.1.x' to '7.2.x'
 
 ### Changes for the in-app chat
