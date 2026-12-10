@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `9.6.x` to `9.7.x`](#migration-from-96x-to-97x)
 * [Migration from `8.7.x` to `8.8.x`](#migration-from-87x-to-88x)
 * [Migration from `8.5.x` to `8.6.x`](#migration-from-85x-to-86x)
 * [Migration from `8.3.x` to `8.4.x`](#migration-from-83x-to-84x)
@@ -17,6 +18,14 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-messages).
+
+## Migration from '9.6.x' to '9.7.x'
+
+Since this version, you can pause the display of [In-App messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-messages) and allow it again while the app is running, for example to show them only after the user has logged in. Use `.withFullFeaturedInAppDisplayEnabled(boolean)` on the builder for the initial value, and `MobileMessaging.getInstance(context).setFullFeaturedInAppDisplayEnabled(boolean)` / `isFullFeaturedInAppDisplayEnabled()` at runtime. While paused, only the most recent In-App message (by send time) is kept, in memory, and it is shown once the display is allowed again. No changes are needed if you don't use it: the display is allowed by default.
+
+Other changes to In-App messages:
+- An In-App message that arrives while the app is in the background is kept in memory only, so it is no longer shown after the app process was killed.
+- A pop-up or fullscreen In-App message closed by tapping outside it no longer blocks In-App messages and Mirror push notifications that are waiting to be shown.
 
 ## Migration from '8.7.x' to '8.8.x'
 
